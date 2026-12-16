@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1a12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<title>Новогоднее меню — Версия 1</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0e1a12;font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;color:#efe6d3;}
+
+.page{max-width:430px;margin:0 auto;background:
+  radial-gradient(ellipse at 50% -5%, rgba(88,124,88,.30), transparent 60%),
+  radial-gradient(ellipse at 90% 100%, rgba(52,86,58,.32), transparent 55%),
+  #0e1a12;position:relative;padding:34px 26px 30px;}
+
+/* еле видимый узор ёлок — два слоя */
+.page::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='160'%3E%3Cg fill='none' stroke='%23d8e6cf' stroke-width='1.1' opacity='.045'%3E%3Cpath d='M75 22 L52 64 L63 64 L42 100 L108 100 L87 64 L98 64 Z'/%3E%3C/g%3E%3C/svg%3E");background-size:150px 160px;}
+.page::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='96'%3E%3Cg fill='none' stroke='%23d8e6cf' stroke-width='.9' opacity='.05'%3E%3Cpath d='M42 16 L30 38 L37 38 L21 60 L63 60 L47 38 L54 38 Z'/%3E%3C/g%3E%3C/svg%3E");background-size:90px 100px;}
+
+/* тонкая золотая рамка по краю экрана */
+.frame{position:absolute;inset:10px;border:1px solid rgba(201,164,86,.55);pointer-events:none}
+.corner{position:absolute;font-size:9px;color:#c9a456;line-height:1}
+.c-tl{top:-3.5px;left:-3.5px}.c-tr{top:-3.5px;right:-3.5px}.c-bl{bottom:-3.5px;left:-3.5px}.c-br{bottom:-3.5px;right:-3.5px}
+
+.header{text-align:center;padding-top:14px}
+.overline{font-family:'Playfair Display',Georgia,serif;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:#c9a456}
+h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:31px;letter-spacing:.14em;text-indent:.14em;margin-top:12px;color:#f4ecd9;line-height:1.15}
+.subtitle{margin-top:8px;font-style:italic;font-size:16px;color:#9db3a0;letter-spacing:.05em}
+.rule{display:flex;align-items:center;gap:10px;margin:18px auto 0;width:72%}
+.rule .line{flex:1;border-top:1px solid rgba(201,164,86,.7)}
+.rule .dot{color:#c9a456;font-size:9px}
+
+.body{padding-top:22px}
+.section{margin-bottom:20px}
+.sec-title{text-align:center;margin-bottom:10px}
+.sec-title .txt{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:13px;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:#c9a456}
+.sec-title::before,.sec-title::after{content:" — ";color:rgba(201,164,86,.7)}
+
+.dish{display:flex;align-items:baseline;gap:8px;padding:5px 0}
+.dish .name{font-size:17.5px;font-weight:600;color:#efe6d3;line-height:1.2}
+.dish .leader{flex:1;border-bottom:1px dotted rgba(201,164,86,.5);transform:translateY(-3px)}
+.dish .country{font-family:'Playfair Display',Georgia,serif;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#c9a456;white-space:nowrap}
+
+.items{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding-top:2px}
+.item{font-size:17.5px;font-weight:600}
+
+.route{display:block;margin:10px auto 0;width:94%;height:96px}
+.footer{text-align:center;padding-bottom:4px}
+.footer .plane{color:#c9a456;font-size:13px;letter-spacing:.5em;text-indent:.5em}
+.footer .stamp{margin-top:8px;font-family:'Playfair Display',Georgia,serif;font-size:9px;letter-spacing:.28em;text-indent:.28em;color:#c9a456;text-transform:uppercase;line-height:1.7}
+
+@media print{@page{size:430px 1232px;margin:0}}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="frame">
+    <span class="corner c-tl">✦</span><span class="corner c-tr">✦</span>
+    <span class="corner c-bl">✦</span><span class="corner c-br">✦</span>
+  </div>
+
+  <header class="header">
+    <div class="overline">Вокруг света за один ужин</div>
+    <h1>НОВОГОДНЕЕ<br>МЕНЮ</h1>
+    <div class="subtitle">маршрут пролегает через несколько стран — приятного полёта!</div>
+    <div class="rule"><span class="line"></span><span class="dot">✦</span><span class="line"></span></div>
+  </header>
+
+  <div class="body">
+
+    <section class="section">
+      <div class="sec-title"><span class="txt">Главные блюда</span></div>
+      <div class="dish"><span class="name">Плов</span><span class="leader"></span><span class="country">Узбекистан</span></div>
+      <div class="dish"><span class="name">Оссобуко</span><span class="leader"></span><span class="country">Италия</span></div>
+    </section>
+
+    <section class="section">
+      <div class="sec-title"><span class="txt">Горячие закуски</span></div>
+      <div class="dish"><span class="name">Эмпанадас</span><span class="leader"></span><span class="country">Аргентина</span></div>
+      <div class="dish"><span class="name">Рулеты со шпинатом и рикоттой</span><span class="leader"></span><span class="country">Австралия</span></div>
+    </section>
+
+    <section class="section">
+      <div class="sec-title"><span class="txt">Холодные закуски</span></div>
+      <div class="dish"><span class="name">Начос с гуакамоле</span><span class="leader"></span><span class="country">Мексика</span></div>
+      <div class="dish"><span class="name">Тосты со сливочным сыром и лососем</span><span class="leader"></span><span class="country">США</span></div>
+      <div class="dish"><span class="name">Бурскетты и тарталетки с красной икрой</span><span class="leader"></span><span class="country">Россия</span></div>
+    </section>
+
+    <section class="section">
+      <div class="sec-title"><span class="txt">Салаты</span></div>
+      <div class="dish"><span class="name">Цезарь с креветками</span><span class="leader"></span><span class="country">США</span></div>
+      <div class="dish"><span class="name">Салат «Овчарский»</span><span class="leader"></span><span class="country">эксклюзив</span></div>
+      <div class="dish"><span class="name">Салат с рукколой и яблоком</span><span class="leader"></span><span class="country">Австралия</span></div>
+    </section>
+
+    <section class="section">
+      <div class="sec-title"><span class="txt">Десерт</span></div>
+      <div class="dish"><span class="name">Креп сюзетт</span><span class="leader"></span><span class="country">Франция</span></div>
+    </section>
+
+            <section class="section">
+      <div class="sec-title"><span class="txt">Напитки</span></div>
+      <div class="dish"><span class="name">Алкогольные</span><span class="leader"></span><span class="country">Глинтвейн, вино, шампанское</span></div>
+      <div class="dish"><span class="name">Безалкогольные</span><span class="leader"></span><span class="country">Кола, Тоник, Холодный чай</span></div>
+    </section>
+      <div class="rule" style="margin-top:6mm;"><span class="line"></span><span class="dot">✦</span><span class="line"></span></div>
+
+              <svg class="route" viewBox="0 0 380 96" preserveAspectRatio="xMidYMid meet">
+    <path d="M 26,74 C 128,36 244,70 348,52" fill="none" stroke="#c9a456" stroke-width="1.1" stroke-dasharray="2 6" opacity=".7"/>
+    <g transform="translate(26,74)">
+      <circle r="4" fill="#c9a456"/>
+      <text x="0" y="24" font-size="9.5" letter-spacing="1.5" fill="#c9a456" text-anchor="middle" font-family="Playfair Display">МЫ</text>
+    </g>
+    <g transform="translate(348,52)">
+      <circle r="4" fill="#c9a456"/>
+      <text x="0" y="-16" font-size="9.5" letter-spacing="1" fill="#c9a456" text-anchor="middle" font-family="Playfair Display">НОВЫЙ ГОД</text>
+    </g>
+    <g transform="translate(192,48) rotate(-3)">
+      <text text-anchor="middle" y="15" font-size="26" fill="#c9a456">&#9992;</text>
+    </g>
+  </svg>
+
+  <footer class="footer">
+    <div class="stamp">декабрь · новогодняя ночь<br>рейс №2027</div>
+  </footer>
+  </div>
+
+</div>
+
+</body>
+</html>
