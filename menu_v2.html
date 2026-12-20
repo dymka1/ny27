@@ -17,13 +17,13 @@ body{background:#1a1a1a;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#
 /* --- шапка: надпись слева + логотип справа --- */
 /* --- шапка: надпись слева + логотип справа --- */
 .head-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px}
-.etkt{font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:#3a3a3a;line-height:1.5}
+.etkt{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:#3a3a3a;line-height:1.5}
 .logo{display:inline-flex}
 .logo svg{width:58px;height:62px}
 
 
 /* --- номер билета с чертой --- */
-.bk-num{font-family:'IBM Plex Mono',monospace;font-weight:700;letter-spacing:.04em;font-size:16px;border-bottom:1.5px solid #ddd;padding-bottom:9px;margin-bottom:18px;letter-spacing:.02em}
+.bk-num{font-family:'IBM Plex Mono',monospace;font-weight:700;letter-spacing:.04em;font-size:15px;border-bottom:1.5px solid #ddd;padding-bottom:9px;margin-bottom:18px;letter-spacing:.02em}
 
 /* --- пассажир --- */
 .pass-row{display:flex;justify-content:space-between;align-items:baseline;font-size:10px;color:#3a3a3a;margin-bottom:6px}
@@ -32,17 +32,17 @@ body{background:#1a1a1a;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#
 
 /* --- штрихкод + регистрация --- */
 .bc-wrap{text-align:center;padding:24px 0 16px;position:relative}
-.reg-text{font-size:12.5px;font-weight:600;line-height:1.4;margin-top:8px;padding-bottom:36px}
+.reg-text{font-size:12px;font-weight:600;line-height:1.4;margin-top:8px;padding-bottom:36px}
 
 /* --- отмена регистрации --- */
-.cancel-line{display:flex;align-items:center;gap:7px;border-bottom:1px solid #e5e5e5;padding:9px 0 14px;font-size:10.5px;color:#3a3a3a;margin-bottom:20px}
+.cancel-line{display:flex;align-items:center;gap:7px;border-bottom:1px solid #e5e5e5;padding:9px 0 14px;font-size:10px;color:#3a3a3a;margin-bottom:20px}
 .cancel-line .ic{font-size:12px;line-height:1}
 
 /* --- красная рамка поезд/вагон/место (на всю ширину) --- */
 .train-box{border:1.5px solid #e22;border-radius:8px;padding:13px 16px;display:flex;justify-content:space-between;gap:3px;margin-bottom:26px}
-.tb-col .cap{font-size:8.5px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:#8a8a8a;margin-bottom:4px}
-.tb-col .big{font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:21px;font-weight:800;line-height:1}
-.tb-col .sub{font-size:9px;color:#8f8f8f;margin-top:5px;max-width:90px;line-height:1.25}
+.tb-col .cap{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:#8a8a8a;margin-bottom:4px}
+.tb-col .big{font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:22px;font-weight:800;line-height:1}
+.tb-col .sub{font-size:10px;color:#8f8f8f;margin-top:5px;max-width:120px;line-height:1.25}
 
 /* --- маршрут --- */
 .journey{display:flex;align-items:stretch;gap:14px}
@@ -50,9 +50,9 @@ body{background:#1a1a1a;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#
 /* линия начинается на уровне слова «МЫ»: margin-top = высота строки даты */
 /* верх линии по слову «МЫ» (низ строки даты), низ — по времени 00:00 */
 .route-line{align-self:stretch;margin-top:30px}
-.time-block .t{font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:23px;font-weight:800;line-height:1}
-.time-block .lab{font-size:9px;color:#8f8f8f;margin-top:4px;text-transform:none;line-height:1.3}
-.date-chip{display:inline-block;border:1px solid #ccc;border-radius:5px;font-size:9px;padding:1px 5px;margin-left:6px;vertical-align:middle;color:#555}
+.time-block .t{font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:22px;font-weight:800;line-height:1}
+.time-block .lab{font-size:10px;color:#8f8f8f;margin-top:4px;text-transform:none;line-height:1.3}
+.date-chip{display:inline-block;border:1px solid #ccc;border-radius:5px;font-size:10px;padding:1px 5px;margin-left:6px;vertical-align:middle;color:#555}
 
 /* вертикальная красная линия маршрута */
 .route-line{position:relative;width:5px;background:#e22;margin-left:6px;margin-right:6px;margin-bottom:29px}
@@ -62,28 +62,28 @@ body{background:#1a1a1a;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#
 .station-col{flex:1}
 .st-block{margin-bottom:34px;position:relative}
 .st-block:last-child{margin-bottom:0}
-.st-date{font-size:13px;font-weight:700;color:#555}
-.st-name{font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:21px;font-weight:700;line-height:1.15;margin-top:3px;letter-spacing:.01em}
+.st-date{font-size:12px;font-weight:700;color:#555}
+.st-name{font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:22px;font-weight:700;line-height:1.15;margin-top:3px;letter-spacing:.01em}
 .st-sub{font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:15px;font-weight:600;color:#b8b8b8;line-height:1.1}
 
 /* --- время в пути (статистика) --- */
 .stats-row{display:flex;justify-content:space-between;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5;padding:9px 0;margin-top:21px}
 .stat{text-align:center}
-.stat .cap{font-size:8.5px;color:#8a8a8a;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
-.stat .val{font-size:18px;font-weight:800;line-height:1}
+.stat .cap{font-size:10px;color:#8a8a8a;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.stat .val{font-size:12px;font-weight:800;line-height:1}
 
 /* --- разделитель-пунктир --- */
 .dotted{border:none;margin:26px 0 18px;height:20px;background-image:radial-gradient(circle at center,#cfcfcf 15%,transparent 16%),radial-gradient(circle at center,#cfcfcf 15%,transparent 16%);background-size:7px 4.86px,7px 4.86px;background-position:0 2.43px,3.5px 0;background-repeat:repeat}
 
 /* --- секции меню --- */
 .menu-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
-.menu-head .cls{font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:19px;font-weight:800;line-height:1.1}
+.menu-head .cls{font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:22px;font-weight:800;line-height:1.1}
 .menu-head .tariff{font-size:10px;color:#8f8f8f;text-transform:none}
 
 .sec{margin-bottom:14px;border-top:1px solid #eee;padding-top:10px}
 .sec:first-of-type{border-top:none}
-.sec-title{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#e22;margin-bottom:6px}
-.dish{display:flex;justify-content:space-between;gap:12px;padding:4.5px 0;border-bottom:1px dotted #ddd;font-size:14px;line-height:1.3}
+.sec-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#e22;margin-bottom:6px}
+.dish{display:flex;justify-content:space-between;gap:12px;padding:4.5px 0;border-bottom:1px dotted #ddd;font-size:15px;line-height:1.3}
 .dish:last-child{border-bottom:none}
 .dish .c{color:#8f8f8f;font-size:12px;white-space:nowrap;text-align:right;padding-top:2.5px}
 
@@ -94,25 +94,25 @@ body{background:#1a1a1a;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#
 .am .ic svg{width:26px;height:26px;stroke:#161513;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .am .mk{font-size:10px;font-weight:700;margin-top:4px;line-height:1}
 .am.on .mk{color:#e22} .am.off .mk{color:#b8b8b8}
-.am .cap{font-size:8.5px;color:#8f8f8f;margin-top:3px;line-height:1.2}
+.am .cap{font-size:10px;color:#8f8f8f;margin-top:3px;line-height:1.2}
 
 /* --- заметки про вагон --- */
 .wagon-notes{margin-top:16px;border-bottom:1px solid #e5e5e5;padding-bottom:14px}
-.wagon-notes .wn{font-size:11.5px;color:#3a3a3a;line-height:1.45;font-weight:600}
+.wagon-notes .wn{font-size:12px;color:#3a3a3a;line-height:1.45;font-weight:600}
 .wn b{font-weight:800}
 
 /* --- подтверждение --- */
-.confirm-txt{font-size:9px;color:#6a6a6a;line-height:1.45;margin:16px 0 14px;text-align:justify}
+.confirm-txt{font-size:10px;color:#6a6a6a;line-height:1.45;margin:16px 0 14px;text-align:justify}
 
 /* --- подвал: две колонки реквизитов --- */
-.foot-grid{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #e5e5e5;padding-top:12px;font-size:9.5px;color:#3a3a3a;line-height:1.6}
+.foot-grid{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #e5e5e5;padding-top:12px;font-size:10px;color:#3a3a3a;line-height:1.6}
 .foot-grid .fg b{font-weight:700}
 .foot-grid .rt{text-align:right}
 
 /* --- боковая вертикальная надпись справа --- */
 
 /* --- боковая вертикальная надпись (данные из красной рамки) --- */
-.side-txt{position:absolute;right:6px;top:128px;writing-mode:vertical-rl;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:9.5px;color:#8f8f8f;letter-spacing:.14em;text-transform:uppercase}
+.side-txt{position:absolute;right:6px;top:128px;writing-mode:vertical-rl;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:10px;color:#8f8f8f;letter-spacing:.14em;text-transform:uppercase}
 .side-txt b{font-weight:600;color:#161513}
 
 @media print{@page{size:430px 1600px;margin:0}body{background:#fff}.page{box-shadow:none;border-radius:0}}
@@ -263,7 +263,7 @@ body{background:#1a1a1a;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#
   <!-- подвал: реквизиты -->
   <div class="foot-grid">
     <div class="fg"><b>Оформлен:</b> 31.11.2026 23:59<br><b>Заказ:</b> NY·27 · вагон 31 · место 12</div>
-    <div class="fg rt"><b>Перевозчик:</b> АО «NY·27» / ISR<br><b>Касса:</b> M097M45/ISR</div>
+    <div class="fg rt"><b>Перевозчик:</b> HAPPY NEW YEAR<br><b>Касса:</b> 26TO27/SHLM</div>
   </div>
   <!-- боковая вертикаль (данные из красной рамки) -->
   <div class="side-txt">Поезд <b>NY·27</b> · Вагон <b>31</b> · Место <b>12</b></div>
