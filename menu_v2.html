@@ -116,6 +116,15 @@ body{background:#1a1a1a;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#
 .side-txt b{font-weight:600;color:#161513}
 
 @media print{@page{size:430px 1600px;margin:0}body{background:#fff}.page{box-shadow:none;border-radius:0}}
+
+/* --- лайтбокс блюд (пилот) --- */
+.dish-link{cursor:pointer}
+.dish-link span:first-child{text-decoration:underline;text-decoration-color:#e22;text-underline-offset:3px}
+.lb{position:fixed;inset:0;background:rgba(20,18,16,.9);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
+.lb.open{display:flex}
+.lb img{max-width:min(80vw,430px);width:100%;height:auto;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lb .lb-x{position:absolute;top:16px;right:20px;color:#fff;font-size:26px;line-height:1;background:none;border:none;cursor:pointer;padding:8px}
+
 </style>
 </head>
 <body>
@@ -209,8 +218,8 @@ body{background:#1a1a1a;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#
 
   <div class="sec">
     <div class="sec-title">Горячие закуски</div>
-    <div class="dish"><span>Эмпанадас с чимичури</span><span class="c">Аргентина</span></div>
-    <div class="dish"><span>Рулеты со шпинатом и рикоттой</span><span class="c">Австралия</span></div>
+    <div class="dish dish-link" data-img="img/empanadas_800x800.jpg"><span>Эмпанадас с чимичури</span><span class="c">Аргентина</span></div>
+    <div class="dish dish-link" data-img="img/roule_800x800.jpg"><span>Рулеты со шпинатом и рикоттой</span><span class="c">Австралия</span></div>
   </div>
 
   <div class="sec">
@@ -268,5 +277,19 @@ body{background:#1a1a1a;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#
   <!-- боковая вертикаль (данные из красной рамки) -->
   <div class="side-txt">Поезд <b>NY·27</b> · Вагон <b>31</b> · Место <b>12</b></div>
 </div>
+
+<script>
+(function(){
+  var lb=document.getElementById('lb'), img=document.getElementById('lb-img');
+  document.querySelectorAll('.dish-link').forEach(function(d){
+    d.addEventListener('click',function(){img.src=d.getAttribute('data-img');lb.classList.add('open');});
+  });
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lb-x')){lb.classList.remove('open');}});
+})();
+</script>
+
+
+<!-- лайтбокс блюд -->
+<div class="lb" id="lb"><button class="lb-x" aria-label="Закрыть">×</button><img id="lb-img" src="" alt=""></div>
 </body>
 </html>
