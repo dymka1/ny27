@@ -278,18 +278,28 @@ body{background:#1a1a1a;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#
   <div class="side-txt">Поезд <b>NY·27</b> · Вагон <b>31</b> · Место <b>12</b></div>
 </div>
 
-<script>
-(function(){
-  var lb=document.getElementById('lb'), img=document.getElementById('lb-img');
-  document.querySelectorAll('.dish-link').forEach(function(d){
-    d.addEventListener('click',function(){img.src=d.getAttribute('data-img');lb.classList.add('open');});
-  });
-  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lb-x')){lb.classList.remove('open');}});
-})();
-</script>
+
 
 
 <!-- лайтбокс блюд -->
 <div class="lb" id="lb"><button class="lb-x" aria-label="Закрыть">×</button><img id="lb-img" src="" alt=""></div>
+
+<script>
+(function(){
+  var lb=document.getElementById('lb'), img=document.getElementById('lb-img');
+  if(!lb||!img){console.warn('лайтбокс не найден');return;}
+  document.querySelectorAll('.dish-link').forEach(function(d){
+    d.addEventListener('click',function(e){
+      e.stopPropagation();
+      img.src=d.getAttribute('data-img');
+      lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click',function(e){
+    if(e.target===lb||e.target.classList.contains('lb-x')){lb.classList.remove('open');}
+  });
+})();
+</script>
+
 </body>
 </html>
