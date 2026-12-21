@@ -78,7 +78,8 @@ body{background:#1a1a1a;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#
 /* --- секции меню --- */
 .menu-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
 .menu-head .cls{font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:22px;font-weight:800;line-height:1.1}
-.menu-head .tariff{font-size:10px;color:#8f8f8f;text-transform:none}
+.menu-head .tariff{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:#8f8f8f;text-transform:none}
+.menu-head .tariff svg{width:13px;height:13px;flex:none;color:#e22}
 
 .sec{margin-bottom:14px;border-top:1px solid #eee;padding-top:10px}
 .sec:first-of-type{border-top:none}
@@ -207,7 +208,7 @@ body{background:#1a1a1a;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#
   <!-- меню -->
   <div class="menu-head">
     <span class="cls">Меню вагона-ресторана</span>
-    <span class="tariff">Всё включено</span>
+    <span class="tariff"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11H6.5a3.5 3.5 0 0 0-3.5 3.5v4A3.5 3.5 0 0 0 6.5 22h7.9l6-6V9.5a2 2 0 0 0-2-2h-.4V5a2 2 0 0 0-2-2h-1a2 2 0 0 0-2 2v.5h-1A2 2 0 0 0 9 7z"/><path d="M12 4V3" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>Кликабельно</span>
   </div>
 
   <div class="sec">
