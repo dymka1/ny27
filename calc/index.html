@@ -37,26 +37,56 @@
   body.light td .save{color:#3a9c48}
   body.light td .del{color:#b5b5b5}
   body.light th{color:#8a8a8a}
+  /* светлая тема: читаемые цвета в «Кто кому переводит» */
+  body.light .pay{color:#15803d}   /* зелёный потемнел */
+  body.light .recv{color:#b45309}  /* оранжевый потемнел */
     .wrap{max-width:760px;margin:auto}
   h1{font-size:26px;margin:0 0 4px}
   p.sub{color:var(--mut);margin:0 0 20px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:32px;margin-bottom:16px}
   label.h{display:block;font-weight:600;margin-bottom:8px}
   input,button{font:inherit;color:inherit;border-radius:9px;border:1px solid var(--line);background:#0b1224;padding:9px 19px}
   input:focus{outline:none;border-color:var(--acc)}
   .row{display:flex;gap:8px;margin-bottom:8px}
+  /* --- попап добавления расхода --- */
+  .popup{position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
+  .popup.open{display:flex}
+  .popup-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;width:340px;max-width:90vw;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+  .popup-box label.h{margin-bottom:10px}
+  .pp-body{display:flex;flex-direction:column;gap:10px}
+  .pp-sum{font-size:20px;font-weight:600;color:var(--txt);text-align:center;padding:8px 0}
+  .pp-input{width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:#0b1224;color:inherit;font:inherit}
+  .pp-input-row{display:flex;gap:8px;align-items:center}
+  .pp-cat{flex:0 0 auto;padding:9px 8px;border-radius:9px;border:1px solid var(--line);background:#0b1224;color:inherit;font:inherit}
+  body.light .pp-cat{background:#fff;border-color:#cfcfcf;color:#1a1a1a}
+  .pp-input-row .pp-input{flex:1;min-width:0}
+  body.light .pp-input{background:#fff;border-color:#cfcfcf;color:#1a1a1a}
+  .pp-btns{display:flex;gap:8px}
+  .pp-btns button{flex:1;padding:9px 11px}
+  /* имя участника в таблице — кликабельное */
+  td.nameCell{cursor:pointer;color:var(--txt);text-decoration:none;border-bottom:1px dotted var(--line)}
+  td.nameCell:hover{color:var(--acc)}
+  #catIn{width:auto;background:#0b1224;border:1px solid var(--line);border-radius:9px;padding:9px 8px;color:inherit;font:inherit}
+  body.light #catIn{background:#fff;border-color:#cfcfcf;color:#1a1a1a}
+  .alcChk{width:16px;height:16px;cursor:pointer;accent-color:var(--acc)}
   .row .name{flex:1}.row .amt{width:130px}
+  th.dh,td.dc{text-align:center;width:42px;padding-right:0}
+  td.dc input[type=checkbox]{cursor:pointer;accent-color:var(--acc);width:16px;height:16px;margin:0}
   button{cursor:pointer;background:#2563eb;border-color:#2563eb;font-weight:600}
+  button .icn{vertical-align:-2px;margin-right:-1px}
+  #saveBtn{padding-top:9px;padding-bottom:9px;line-height:1.4}
+  table td .edit,table td .del,table td .save{background:transparent!important;border:none;box-shadow:none;padding:2px;margin-right:6px}
+
   button.ghost{background:transparent;border-color:var(--line)}
   table{width:100%;border-collapse:collapse}
   th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);font-size:14px}
   th{color:var(--mut);font-weight:600}
-  td .del{background:none;border:none;color:#f87171;cursor:pointer;padding:0;font-size:15px}
-  td .edit{background:none;border:none;color:#93c5fd;cursor:pointer;padding:0;font-size:14px;margin-right:6px}
+  td .del{background:transparent!important;border:none;color:#f87171;cursor:pointer;padding:2px;font-size:15px}
+  td .edit{background:transparent!important;border:none;color:#93c5fd;cursor:pointer;padding:2px;font-size:14px;margin-right:6px}
   tr.editing td{padding:2px 8px}
   input.eName{width:100%;font-size:14px;padding:5px 8px}
   input.eAmt{width:110px;font-size:14px;padding:5px 8px;text-align:right}
-  td .save{background:none;border:none;color:#4ade80;cursor:pointer;padding:0;font-size:15px;margin-right:6px}
+  td .save{background:transparent!important;border:none;color:#4ade80;cursor:pointer;padding:2px;font-size:15px;margin-right:6px}
   .stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:12px}
   .stat b{font-size:22px;display:block}
   .stat span{color:var(--mut);font-size:13px}
@@ -72,70 +102,99 @@
 <body>
 <button class="themeBtn" id="themeBtn" title="Переключить тему" aria-label="Переключить тему"></button>
 <div class="wrap">
-  <h1>🎄 Новый год — деление расходов</h1>
-  <p class="sub">Вписывайте имена и суммы, каждый купил. В конце — средняя сумма и кто кому должен.</p>
+  <h1>Деление расходов</h1>
+  <p class="sub">Внесите суммы расходов — калькулятор посчитает средний чек и покажет, кто кому должен.</p>
 
-  <div class="card">
-    <label class="h">Добавить участника / расход</label>
-    <div style="margin-top:10px">
-      <div class="row">
-        <input class="name" id="nameIn" placeholder="Имя (например, Ваня)">
-        <input class="amt" id="amtIn" type="number" step="0.01" min="0" placeholder="Сумма ₪">
-      </div>
-      <div class="row">
-        <button id="addBtn">Добавить</button>
-        <button class="ghost" id="demoBtn">Пример</button>
-        <button class="ghost" id="clearBtn">Очистить всё</button>
+  <!-- попап подтверждения очистки -->
+  <div class="popup" id="confirmPopup">
+    <div class="popup-box">
+      <label class="h" id="cfTitle">Очистить всё?</label>
+      <div class="pp-body">
+        <p style="margin:0;color:var(--mut);font-size:14px">Суммы всех участников обнулятся, имена останутся.</p>
+        <div class="pp-btns">
+          <button id="cfCancel">Отменить</button>
+          <button class="ghost" id="cfOk">Очистить</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="card">
-    <label class="h acc" data-acc="rows"><span class="arrow"></span><b>Участники и расходы</b></label>
-    <table style="margin-top:10px"><thead><tr><th>Кто</th><th style="text-align:right">Потратил</th><th></th></tr></thead>
-    <tbody id="rows"></tbody></table>
+  <!-- попап добавления расхода (открывается по клику на имя участника) -->
+  <div class="popup" id="memberPopup">
+    <div class="popup-box">
+      <label class="h" id="ppTitle">Участник</label>
+      <div class="pp-body" id="ppBody"></div>
+    </div>
   </div>
 
-  <div class="card" id="resCard" style="display:none">
-    <label class="h acc" data-acc="res"><span class="arrow"></span><b>Итог</b></label>
+  <div class="card" id="resCard">
+    <label class="h"><b>Итог</b></label>
     <div class="stats">
-      <div class="stat"><b id="totalSpend">0 ₪</b><span>всего потрачено</span></div>
       <div class="stat"><b id="avg">0 ₪</b><span>средний чек на человека</span></div>
+      <div class="stat"><b id="totalGen">0 ₪</b><span>общие траты</span></div>
+      <div class="stat"><b id="totalAlc">0 ₪</b><span>траты на алкоголь</span></div>
+      <div class="stat"><b id="totalSpend">0 ₪</b><span>всего потрачено</span></div>
     </div>
     <table style="margin-top:14px">
-      <thead><tr><th>Кто</th><th style="text-align:right">Потратил</th><th style="text-align:right">Доля</th><th style="text-align:right">Баланс</th></tr></thead>
+      <thead><tr><th class="dh" title="Пьёт алкоголь">🍷</th><th>Кто</th><th style="text-align:right">Алкоголь</th><th style="text-align:right">Общие траты</th><th style="text-align:right">Всего</th></tr></thead>
       <tbody id="bal"></tbody>
     </table>
+    <div class="row" style="margin-top:12px">
+      <button id="saveBtn"><svg class="icn" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 6C4 4.89543 4.89543 4 6 4H12H14.1716C14.702 4 15.2107 4.21071 15.5858 4.58579L19.4142 8.41421C19.7893 8.78929 20 9.29799 20 9.82843V12V18C20 19.1046 19.1046 20 18 20H6C4.89543 20 4 19.1046 4 18V6Z"/>
+      <path d="M8 4H13V7C13 7.55228 12.5523 8 12 8H9C8.44772 8 8 7.55228 8 7V4Z"/>
+      <path d="M7 15C7 13.8954 7.89543 13 9 13H15C16.1046 13 17 13.8954 17 15V20H7V15Z"/>
+    </svg> Сохранить</button>
+      <button class="ghost" id="clearBtn">Очистить всё</button>
+    </div>
     <div id="settle" class="card" style="margin:14px 0 0"></div>
   </div>
 </div>
 
 <script>
-let people=[]; // {id,name,amount}
-let editingId=null;
+// participants list (known ahead). drinksAlcohol=false => не пьёт алкоголь.
+// Финальный список участников (5 групп):
+const MEMBERS=[
+  // пары — один участник на двоих
+  {name:'Оля + Хотин', drinks:false},
+  {name:'Лиза + Олег', drinks:true},
+  // одиночки с алкоголем
+  {name:'Фейгин', drinks:true},
+  {name:'Вита',   drinks:true},
+  {name:'Дима',   drinks:true}
+];
+// участник: {id,name,gen,alc} — gen=общие траты, alc=траты на алкоголь (суммы копятся)
+let people=[];
 const fmt=n=>(Math.round(n*100)/100).toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₪';
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
-function add(){
-  const n=document.getElementById('nameIn'), a=document.getElementById('amtIn');
-  if(!n.value.trim())return n.focus();
-  people.push({id:Date.now()+Math.random(), name:n.value.trim(), amount:parseFloat(a.value)||0});
-  n.value='';a.value='';render();n.focus();
+
+
+// --- попап подтверждения очистки ---
+const confirmPopup=document.getElementById('confirmPopup');
+function openConfirm(){confirmPopup.classList.add('open')}
+function closeConfirm(){confirmPopup.classList.remove('open')}
+document.getElementById('clearBtn').onclick=openConfirm;
+document.getElementById('cfCancel').onclick=closeConfirm;
+document.getElementById('cfOk').onclick=()=>{
+  people.forEach(p=>{p.gen=0;p.alc=0}); // обнуляем суммы во всех столбцах, имена остаются
+  saveData();
+  render();
+  closeConfirm();
+};
+confirmPopup.addEventListener('click',e=>{if(e.target===confirmPopup)closeConfirm()});
+
+// --- сохранение/загрузка данных (localStorage) ---
+const DATA_KEY='nyg-data';
+function saveData(){
+  localStorage.setItem(DATA_KEY, JSON.stringify(people));
+  const btn=document.getElementById('saveBtn');
+  const old=btn.textContent; btn.textContent='✓ Сохранено'; 
+  setTimeout(()=>{btn.textContent=old},1400);
 }
-function del(id){if(editingId===id)editingId=null;people=people.filter(p=>p.id!==id);render();}
-function saveEdit(id){
-  const p=people.find(x=>x.id===id); if(!p)return;
-  const n=document.getElementById('eN'), a=document.getElementById('eA');
-  const name=n.value.trim(); if(name)p.name=name;
-  const amt=parseFloat(a.value); if(!isNaN(amt)&&amt>=0)p.amount=Math.round(amt*100)/100;
-  editingId=null; render();
-}
-document.getElementById('addBtn').onclick=add;
-document.getElementById('clearBtn').onclick=()=>{people=[];editingId=null;render()};
-document.getElementById('demoBtn').onclick=()=>{
-  people=[{id:1,name:'Ваня',amount:2000},{id:2,name:'Лиза',amount:1500},{id:3,name:'Гоша',amount:800},{id:4,name:'Милана',amount:3700}];editingId=null;render();};
-document.getElementById('amtIn').addEventListener('keydown',e=>{if(e.key==='Enter')add()});
-document.getElementById('nameIn').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('amtIn').focus()});
+document.getElementById('saveBtn').onclick=saveData;
+
+
 
 function settle(rows){ // rows: [{name,paid,share}] in cents; greedy fewest transfers
   const debt=[], cred=[];
@@ -151,55 +210,119 @@ function settle(rows){ // rows: [{name,paid,share}] in cents; greedy fewest tran
   return out;
 }
 
-function render(){
-  const tb=document.getElementById('rows'); tb.innerHTML='';
-  people.forEach(p=>{
-    const tr=document.createElement('tr');
-    if(editingId===p.id){
-      // --- edit mode: inputs created directly, values set on creation ---
-      const nIn=document.createElement('input');
-      nIn.className='eName'; nIn.type='text'; nIn.value=p.name;
-      const aIn=document.createElement('input');
-      aIn.className='eAmt'; aIn.type='number'; aIn.step='0.01'; aIn.min='0'; aIn.value=p.amount;
-      const tdN=document.createElement('td'); tdN.appendChild(nIn); tr.appendChild(tdN);
-      const tdA=document.createElement('td'); tdA.style.textAlign='right'; tdA.appendChild(aIn); tr.appendChild(tdA);
-      const tdB=document.createElement('td');
-      const sv=document.createElement('button'); sv.className='save'; sv.textContent='✓'; sv.title='Сохранить';
-      sv.onclick=()=>{
-        const name=nIn.value.trim(); if(name)p.name=name;
-        const amt=parseFloat(aIn.value); if(!isNaN(amt)&&amt>=0)p.amount=Math.round(amt*100)/100;
-        editingId=null; render();
-      };
-      const dl=document.createElement('button'); dl.className='del'; dl.textContent='✕'; dl.title='Отмена';
-      dl.onclick=()=>{editingId=null;render();};
-      tdB.appendChild(sv); tdB.appendChild(dl); tr.appendChild(tdB);
-      nIn.addEventListener('keydown',e=>{if(e.key==='Enter')sv.click()});
-      aIn.addEventListener('keydown',e=>{if(e.key==='Enter')sv.click()});
-    } else {
-      const tdN=document.createElement('td'); tdN.textContent=p.name; tr.appendChild(tdN);
-      const tdA=document.createElement('td'); tdA.style.textAlign='right'; tdA.textContent=fmt(p.amount); tr.appendChild(tdA);
-      const tdB=document.createElement('td');
-      const eb=document.createElement('button'); eb.className='edit'; eb.textContent='✏️'; eb.title='Редактировать';
-      eb.onclick=()=>{editingId=p.id;render();};
-      const dl=document.createElement('button'); dl.className='del'; dl.textContent='✕'; dl.onclick=()=>del(p.id);
-      tdB.appendChild(eb); tdB.appendChild(dl); tr.appendChild(tdB);
+// --- попап добавления расхода ---
+let ppPerson=null; // участник, чей расход добавляем
+const popup=document.getElementById('memberPopup');
+const ppBody=document.getElementById('ppBody');
+
+function openPopup(p){
+  ppPerson=p;
+  document.getElementById('ppTitle').textContent='Добавить расход: '+p.name;
+  renderPopupSum();
+  popup.classList.add('open');
+}
+function closePopup(){popup.classList.remove('open');ppPerson=null;}
+
+// состояние 1: текущая сумма + кнопки Добавить / Закрыть
+function renderPopupSum(){
+  ppBody.innerHTML='';
+  const sum=document.createElement('div'); sum.className='pp-sum';
+  const cur=(ppPerson.gen||0)+(ppPerson.alc||0); // текущая сумма участника
+  sum.textContent=fmt(cur);
+  ppBody.appendChild(sum);
+  const btns=document.createElement('div'); btns.className='pp-btns';
+  const addB=document.createElement('button'); addB.textContent='Добавить';
+  addB.onclick=()=>renderPopupInput();
+  const closeB=document.createElement('button'); closeB.className='ghost'; closeB.textContent='Закрыть';
+  closeB.onclick=closePopup;
+  btns.appendChild(addB); btns.appendChild(closeB);
+  ppBody.appendChild(btns);
+}
+
+// состояние 2: выбор типа + ввод суммы + ОК / Отмена
+function renderPopupInput(){
+  ppBody.innerHTML='';
+  const row=document.createElement('div'); row.className='pp-input-row';
+  // слева — выбор типа расхода
+  const sel=document.createElement('select'); sel.className='pp-cat';
+  [['general','Общие траты'],['alcohol','Алкоголь 🍷']].forEach(([v,l])=>{
+    const o=document.createElement('option'); o.value=v; o.textContent=l; sel.appendChild(o);
+  });
+  row.appendChild(sel);
+  // справа — поле суммы
+  const inp=document.createElement('input'); inp.className='pp-input'; inp.type='number';
+  inp.step='0.01'; inp.min='0'; inp.placeholder='Сумма ₪';
+  row.appendChild(inp);
+  ppBody.appendChild(row);
+  const btns=document.createElement('div'); btns.className='pp-btns';
+  const okB=document.createElement('button'); okB.textContent='ОК';
+  okB.onclick=()=>{
+    const amt=parseFloat(inp.value)||0;
+    if(amt>0){
+      if(sel.value==='alcohol') ppPerson.alc=Math.round(((ppPerson.alc||0)+amt)*100)/100; // в столбец Алкоголь
+      else ppPerson.gen=Math.round(((ppPerson.gen||0)+amt)*100)/100;                       // в Общие траты
     }
-    tb.appendChild(tr);
+    render(); closePopup();
+  };
+  const cancelB=document.createElement('button'); cancelB.className='ghost'; cancelB.textContent='Отмена';
+  cancelB.onclick=()=>renderPopupSum(); // возвращаемся к состоянию суммы
+  btns.appendChild(okB); btns.appendChild(cancelB);
+  ppBody.appendChild(btns);
+  inp.focus();
+}
+
+// клик по фону закрывает попап
+popup.addEventListener('click',e=>{if(e.target===popup)closePopup()});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(confirmPopup.classList.contains('open'))closeConfirm();
+  else if(popup.classList.contains('open'))closePopup();
+});
+
+function render(){
+  // карточка «Итог» видна всегда
+
+  // --- разделение по категориям ---
+  const totalGen=people.reduce((s,p)=>s+(p.gen||0),0);          // общие траты (всех)
+  const totalAlc=people.reduce((s,p)=>s+(p.alc||0),0);           // траты на алкоголь
+  const totalAll=totalGen+totalAlc;
+  const alcPayers=people.filter(p=>p.drinks);                     // кто пьёт алкоголь (галочка 🍷)
+
+  document.getElementById('totalSpend').textContent=fmt(totalAll);
+  document.getElementById('totalGen').textContent=fmt(totalGen);
+  document.getElementById('totalAlc').textContent=fmt(totalAlc);
+  // средний чек: общие на всех + алкоголь на тех кто платил за него
+  const avgGen = people.length? totalGen/people.length : 0;
+  const avgAlc = alcPayers.length? totalAlc/alcPayers.length : 0;
+  document.getElementById('avg').textContent=fmt(avgGen+avgAlc);
+
+  // строки баланса: доля каждого = общие (на всех) + алкоголь (только у плативших за него)
+  const rows=[]; people.forEach(p=>{
+    let share=Math.round((totalGen/people.length)*100)/100;
+    if(p.drinks && alcPayers.length) share += Math.round((totalAlc/alcPayers.length)*100)/100; // алкоголь делится только между пьющими
+    const paid=(p.gen||0)+(p.alc||0); // всё что участник потратил (gen+alc)
+    rows.push({name:p.name, paid:Math.round(paid*100)/100, share:Math.round(share*100)/100, balance:(paid-share)});
   });
 
-  const resCard=document.getElementById('resCard');
-  if(!people.length){resCard.style.display='none';return;}
-  resCard.style.display='block';
-  const total=people.reduce((s,p)=>s+p.amount,0), avg=total/people.length;
-  document.getElementById('totalSpend').textContent=fmt(total);
-  document.getElementById('avg').textContent=fmt(avg);
-
-  const rows=[]; people.forEach(p=>{const share=Math.round(avg*100)/100;rows.push({name:p.name,paid:Math.round(p.amount*100)/100,share,balance:(p.amount-share)});});
   document.getElementById('bal').innerHTML=people.map((p,i)=>{
-    const b=rows[i].balance, cls=b>0?'pay':b<0?'recv':'zero';
-    return `<tr><td>${esc(p.name)}</td><td class="num">${fmt(p.amount)}</td>
-      <td class="num">${fmt(avg)}</td>
-      <td class="num ${cls}">${b>=0?'+':''}${fmt(b)}</td></tr>`;}).join('');
+    return `<tr><td class="dc"><input type="checkbox" class="alcChk" data-pid="${i}" ${p.drinks?'checked':''} title="Пьёт алкоголь"></td>
+      <td class="nameCell" data-pid="${i}" title="Нажмите, чтобы добавить расход">${esc(p.name)}</td>
+      <td class="num">${fmt(p.alc||0)}</td>
+      <td class="num">${fmt(p.gen||0)}</td>
+      <td class="num">${fmt(rows[i].paid)}</td></tr>`;}).join('');
+
+  // клики по именам в таблице Итога → открываем попап добавления расхода
+  document.querySelectorAll('#bal .nameCell').forEach(td=>{
+    td.onclick=()=>openPopup(people[Number(td.dataset.pid)]);
+  });
+
+  // чекбоксы «пьёт алкоголь» → переключают флаг drinks участника
+  document.querySelectorAll('#bal .alcChk').forEach(cb=>{
+    cb.onchange=()=>{
+      people[Number(cb.dataset.pid)].drinks=cb.checked;
+      render();
+    };
+  });
 
   const transfers=settle(rows);
   const s=document.getElementById('settle');
@@ -212,8 +335,9 @@ const ACC_KEY='nyg-acc';
 let accState=JSON.parse(localStorage.getItem(ACC_KEY)||'{}'); // {add:bool,rows:bool,res:bool}; undefined = открыт
 function applyAcc(){
   document.querySelectorAll('label.h.acc').forEach(l=>{
-    const open = l.dataset.acc==='res' ? (accState.res!==false) : accState[l.dataset.acc]!==false;
-    // res card may be hidden entirely; keep same rule: default open
+    const isRes=l.dataset.acc==='res';
+    // карточка «Итог» всегда открыта (не скрываем её сворачиванием)
+    const open = isRes ? true : accState[l.dataset.acc]!==false;
     l.setAttribute('aria-expanded',open);
     l.closest('.card').classList.toggle('collapsed',!open);
   });
@@ -243,6 +367,17 @@ document.getElementById('themeBtn').addEventListener('click',()=>{
   applyTheme();
 });
 applyTheme();
+
+// --- стартовый список участников всегда из MEMBERS (5 групп) ---
+people=MEMBERS.map((m,i)=>({id:i+1, name:m.name, gen:0, alc:0, amount:0, drinks:m.drinks}));
+// при загрузке подмешиваем сохранённые gen/alc (если были), не теряя список участников:
+const saved=(()=>{try{return JSON.parse(localStorage.getItem(DATA_KEY)||'null')}catch(e){return null}})();
+if(saved && Array.isArray(saved)){
+  saved.forEach(sp=>{
+    const p=people.find(x=>x.name===sp.name);
+    if(p){ p.gen=sp.gen||0; p.alc=sp.alc||0; } // восстанавливаем обе суммы
+  });
+}
 
 applyAcc();
 render();
