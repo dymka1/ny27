@@ -410,6 +410,9 @@ initFirebase().then(()=>{
   else loadFromLocalStorage();
 }).catch(()=>loadFromLocalStorage());
 
+// маппинг старых имён на новые (для миграции данных из Firebase)
+const NAME_MAP={'Оля + Хотин':'Хотины','Лиза + Олег':'Фишманы'};
+
 function setupListener(){
   calcRef.on('value', snap => {
     const raw = snap.val();
@@ -419,7 +422,8 @@ function setupListener(){
     if(saved.length){
       people.forEach(p=>{p.gen=0;p.alc=0});
       saved.forEach(sp=>{
-        const p=people.find(x=>x.name===sp.name);
+        const mappedName = NAME_MAP[sp.name] || sp.name; // мигрируем старое имя
+        const p=people.find(x=>x.name===mappedName);
         if(p){ p.gen=sp.gen||0; p.alc=sp.alc||0; }
       });
     }
@@ -433,7 +437,8 @@ function loadFromLocalStorage(){
     if(saved && Array.isArray(saved)){
       people.forEach(p=>{p.gen=0;p.alc=0});
       saved.forEach(sp=>{
-        const p=people.find(x=>x.name===sp.name);
+        const mappedName = NAME_MAP[sp.name] || sp.name; // мигрируем старое имя
+        const p=people.find(x=>x.name===mappedName);
         if(p){ p.gen=sp.gen||0; p.alc=sp.alc||0; }
       });
     }
