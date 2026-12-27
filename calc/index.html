@@ -31,8 +31,7 @@
   body.light button:not(.themeBtn){background:#e22;border-color:#e22;color:#fff}
   body.light button.ghost{background:transparent;border-color:#eee;color:#555}
   body.light .card{box-shadow:none}
-  #settle.card{background:#0b1224;border-color:var(--line)}
-  body.light #settle.card{background:#f7f7f7;border-color:#eee}
+
   body.light td .edit{color:#e22}
   body.light td .save{color:#3a9c48}
   body.light td .del{color:#b5b5b5}
@@ -146,7 +145,7 @@
     </div>
   </div>
 
-  <div class="card" id="resCard">
+  <div id="resCard">
     <label class="h" style="text-align:center;display:block;width:100%"><b>Текущие расходы</b></label>
     <div class="stats stats-grid">
       <div class="stat"><b id="totalAlc">0 ₪</b><span>траты на алкоголь</span></div>
@@ -162,7 +161,7 @@
       <button id="saveBtn">Сохранить</button>
       <button class="ghost" id="clearBtn">Очистить всё</button>
     </div>
-    <div id="settle" class="card" style="margin:14px 0 0"></div>
+    <div id="settle" style="margin-top:14px"></div>
   </div>
 </div>
 
