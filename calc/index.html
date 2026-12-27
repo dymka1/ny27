@@ -197,6 +197,7 @@ const MEMBERS=[
 let people=[];
 const fmt=n=>(Math.round(n*100)/100).toLocaleString('ru-RU',{maximumFractionDigits:2});
 const fmtRub=n=>fmt(n)+' ₪';
+const fmtSmall=n=>`${fmt(n)} <span style="font-size:.6em">₪</span>`;
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
 
@@ -319,13 +320,13 @@ function render(){
   const totalAll=totalGen+totalAlc;
   const alcPayers=people.filter(p=>p.drinks);                     // кто пьёт алкоголь (галочка 🍷)
 
-  document.getElementById('totalSpend').textContent=fmtRub(totalAll);
-  document.getElementById('totalGen').textContent=fmtRub(totalGen);
-  document.getElementById('totalAlc').textContent=fmtRub(totalAlc);
+  document.getElementById('totalSpend').innerHTML=fmtSmall(totalAll);
+  document.getElementById('totalGen').innerHTML=fmtSmall(totalGen);
+  document.getElementById('totalAlc').innerHTML=fmtSmall(totalAlc);
   // средний чек: общие на всех + алкоголь на тех кто платил за него
   const avgGen = people.length? totalGen/people.length : 0;
   const avgAlc = alcPayers.length? totalAlc/alcPayers.length : 0;
-  document.getElementById('avg').textContent=fmtRub(avgGen+avgAlc);
+  document.getElementById('avg').innerHTML=fmtSmall(avgGen+avgAlc);
 
   // строки баланса: доля каждого = общие (на всех) + алкоголь (только у плативших за него)
   const rows=[]; people.forEach(p=>{
