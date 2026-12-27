@@ -7,6 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js"></script>
 
 <style>
     :root{--bg:#0f172a;--card:#1e293b;--line:#334155;--txt:#e2e8f0;--mut:#94a3b8;--acc:#22c55e}
@@ -152,6 +154,14 @@
 </div>
 
 <script>
+// --- Firebase Realtime DB ---
+const firebaseConfig = {
+  databaseURL: "https://ny27-464af-default-rtdb.europe-west1.firebasedatabase.app"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+const calcRef = db.ref('calc');
+
 // participants list (known ahead). drinksAlcohol=false => не пьёт алкоголь.
 // Финальный список участников (5 групп):
 const MEMBERS=[
@@ -178,8 +188,7 @@ document.getElementById('clearBtn').onclick=openConfirm;
 document.getElementById('cfCancel').onclick=closeConfirm;
 document.getElementById('cfOk').onclick=()=>{
   people.forEach(p=>{p.gen=0;p.alc=0}); // обнуляем суммы во всех столбцах, имена остаются
-  saveData();
-  render();
+  render(); saveData();
   closeConfirm();
 };
 confirmPopup.addEventListener('click',e=>{if(e.target===confirmPopup)closeConfirm()});
@@ -187,7 +196,7 @@ confirmPopup.addEventListener('click',e=>{if(e.target===confirmPopup)closeConfir
 // --- сохранение/загрузка данных (localStorage) ---
 const DATA_KEY='nyg-data';
 function saveData(){
-  localStorage.setItem(DATA_KEY, JSON.stringify(people));
+  calcRef.set(people);
   const btn=document.getElementById('saveBtn');
   const old=btn.textContent; btn.textContent='✓ Сохранено'; 
   setTimeout(()=>{btn.textContent=old},1400);
@@ -262,7 +271,7 @@ function renderPopupInput(){
       if(sel.value==='alcohol') ppPerson.alc=Math.round(((ppPerson.alc||0)+amt)*100)/100; // в столбец Алкоголь
       else ppPerson.gen=Math.round(((ppPerson.gen||0)+amt)*100)/100;                       // в Общие траты
     }
-    render(); closePopup();
+    render(); closePopup(); saveData();
   };
   const cancelB=document.createElement('button'); cancelB.className='ghost'; cancelB.textContent='Отмена';
   cancelB.onclick=()=>renderPopupSum(); // возвращаемся к состоянию суммы
@@ -320,7 +329,7 @@ function render(){
   document.querySelectorAll('#bal .alcChk').forEach(cb=>{
     cb.onchange=()=>{
       people[Number(cb.dataset.pid)].drinks=cb.checked;
-      render();
+      render(); saveData();
     };
   });
 
@@ -371,13 +380,18 @@ applyTheme();
 // --- стартовый список участников всегда из MEMBERS (5 групп) ---
 people=MEMBERS.map((m,i)=>({id:i+1, name:m.name, gen:0, alc:0, amount:0, drinks:m.drinks}));
 // при загрузке подмешиваем сохранённые gen/alc (если были), не теряя список участников:
-const saved=(()=>{try{return JSON.parse(localStorage.getItem(DATA_KEY)||'null')}catch(e){return null}})();
-if(saved && Array.isArray(saved)){
-  saved.forEach(sp=>{
-    const p=people.find(x=>x.name===sp.name);
-    if(p){ p.gen=sp.gen||0; p.alc=sp.alc||0; } // восстанавливаем обе суммы
-  });
-}
+// загружаем данные из Firebase (асинхронно)
+calcRef.on('value', snap => {
+  const saved = snap.val();
+  if(saved && Array.isArray(saved)){
+    people.forEach(p=>{p.gen=0;p.alc=0});
+    saved.forEach(sp=>{
+      const p=people.find(x=>x.name===sp.name);
+      if(p){ p.gen=sp.gen||0; p.alc=sp.alc||0; }
+    });
+  }
+  render();
+});
 
 applyAcc();
 render();
