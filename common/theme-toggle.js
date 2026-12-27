@@ -11,7 +11,7 @@ function applyTheme(){
   if(btn) btn.innerHTML=(theme==='light'?MOON:SUN);
 }
 
-document.addEventListener('DOMContentLoaded',()=>{
+function initThemeToggle(){
   const btn=document.getElementById('themeBtn');
   if(!btn) return;
   btn.addEventListener('click',()=>{
@@ -20,7 +20,14 @@ document.addEventListener('DOMContentLoaded',()=>{
     applyTheme();
   });
   applyTheme();
-});
+}
+
+// если DOM уже загружен — вызываем сразу, иначе ждём DOMContentLoaded
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',initThemeToggle);
+}else{
+  initThemeToggle();
+}
 
 // экспортируем для использования из других скриптов
 window.themeToggle={applyTheme,get current(){return theme}};
