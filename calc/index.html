@@ -158,28 +158,32 @@ async function initFirebase(){
   try{
     console.log('[FB] загружаю firebase-app.js...');
     await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
-    console.log('[FB] app.js загружен, window.firebase =', typeof window.firebase);
     
-    // ждём пока firebase-app определится
+    // ищем firebase в разных namespace
+    const fb = window.firebase || window._firebase || window.__firebase__ || 
+               (window.app && window.app._firebase) || null;
+    console.log('[FB] после app.js, firebase =', typeof fb, 'window keys:', Object.keys(window).filter(k=>k.includes('fire')||k.includes('Fire')));
+    
     let attempts=0;
-    while(!window.firebase && attempts<50){ 
+    while(!fb && attempts<50){ 
       await new Promise(r=>setTimeout(r,20)); 
       attempts++;
     }
-    console.log('[FB] после ожидания app: window.firebase =', typeof window.firebase);
     
-    if(typeof window.firebase === 'undefined') throw new Error('firebase-app не загрузился');
+    if(!fb) throw new Error('firebase-app не загрузился');
     
     console.log('[FB] загружаю firebase-database.js...');
     await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js');
-    console.log('[FB] database.js загружен, window.firebase =', typeof window.firebase);
+    
+    const fb2 = window.firebase || window._firebase || window.__firebase__ || null;
+    console.log('[FB] после database.js, firebase =', typeof fb2);
     
     const firebaseConfig = {
       databaseURL: "https://ny27-464af-default-rtdb.europe-west1.firebasedatabase.app"
     };
     console.log('[FB] инициализирую...');
-    window.firebase.initializeApp(firebaseConfig);
-    const db = window.firebase.database();
+    (fb2 || fb).initializeApp(firebaseConfig);
+    const db = (fb2 || fb).database();
     calcRef = db.ref('calc');
     console.log('[FB] готов, calcRef создан');
   }catch(e){ 
