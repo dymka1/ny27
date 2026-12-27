@@ -195,7 +195,8 @@ const MEMBERS=[
 ];
 // участник: {id,name,gen,alc} — gen=общие траты, alc=траты на алкоголь (суммы копятся)
 let people=[];
-const fmt=n=>(Math.round(n*100)/100).toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₪';
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('ru-RU',{maximumFractionDigits:2});
+const fmtRub=n=>fmt(n)+' ₪';
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
 
@@ -258,7 +259,7 @@ function renderPopupSum(){
   ppBody.innerHTML='';
   const sum=document.createElement('div'); sum.className='pp-sum';
   const cur=(ppPerson.gen||0)+(ppPerson.alc||0); // текущая сумма участника
-  sum.textContent=fmt(cur);
+  sum.textContent=fmtRub(cur);
   ppBody.appendChild(sum);
   const btns=document.createElement('div'); btns.className='pp-btns';
   const addB=document.createElement('button'); addB.textContent='Добавить';
@@ -337,9 +338,9 @@ function render(){
   document.getElementById('bal').innerHTML=people.map((p,i)=>{
     return `<tr><td class="dc"><input type="checkbox" class="alcChk" data-pid="${i}" ${p.drinks?'checked':''} title="Пьёт алкоголь"></td>
       <td class="nameCell" data-pid="${i}" title="Нажмите, чтобы добавить расход">${esc(p.name)}</td>
-      <td class="num">${fmt(p.alc||0)}</td>
-      <td class="num">${fmt(p.gen||0)}</td>
-      <td class="num">${fmt(rows[i].paid)}</td></tr>`;}).join('');
+      <td class="num">${fmtRub(p.alc||0)}</td>
+      <td class="num">${fmtRub(p.gen||0)}</td>
+      <td class="num">${fmtRub(rows[i].paid)}</td></tr>`;}).join('');
 
   // клики по именам в таблице Итога → открываем попап добавления расхода
   document.querySelectorAll('#bal .nameCell').forEach(td=>{
@@ -357,7 +358,7 @@ function render(){
   const transfers=settle(rows);
   const s=document.getElementById('settle');
   if(!transfers.length)s.innerHTML='<label class="h">Кто кому переводит</label><b>Все в расписке идеальны 🎉</b>';
-  else s.innerHTML='<label class="h" style="margin-bottom:4px">Кто кому переводит</label>'+transfers.map(t=>`<div style="padding:3px 0"><span class="recv">${esc(t.from)}</span> → <span class="pay">${esc(t.to)}</span>: <b>${fmt(t.amt)}</b></div>`).join('');
+  else s.innerHTML='<label class="h" style="margin-bottom:4px">Кто кому переводит</label>'+transfers.map(t=>`<div style="padding:3px 0"><span class="recv">${esc(t.from)}</span> → <span class="pay">${esc(t.to)}</span>: <b>${fmtRub(t.amt)}</b></div>`).join('');
 }
 
 // --- accordions (state persisted) ---
