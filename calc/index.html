@@ -382,8 +382,12 @@ people=MEMBERS.map((m,i)=>({id:i+1, name:m.name, gen:0, alc:0, amount:0, drinks:
 // при загрузке подмешиваем сохранённые gen/alc (если были), не теряя список участников:
 // загружаем данные из Firebase (асинхронно)
 calcRef.on('value', snap => {
-  const saved = snap.val();
-  if(saved && Array.isArray(saved)){
+  const raw = snap.val();
+  // Firebase может вернуть массив или объект с числовыми ключами — нормализуем
+  let saved = [];
+  if(Array.isArray(raw)) saved = raw;
+  else if(raw && typeof raw==='object') saved = Object.keys(raw).sort((a,b)=>+a-+b).map(k=>raw[k]);
+  if(saved.length){
     people.forEach(p=>{p.gen=0;p.alc=0});
     saved.forEach(sp=>{
       const p=people.find(x=>x.name===sp.name);
