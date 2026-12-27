@@ -415,10 +415,8 @@ initFirebase().then(()=>{
 const NAME_MAP={'Оля + Хотин':'Хотины','Лиза + Олег':'Фишманы'};
 
 function setupListener(){
-  console.log('[FB] setupListener вызван');
   calcRef.on('value', snap => {
     const raw = snap.val();
-    console.log('[FB] данные из Firebase:', raw);
     let saved = [];
     if(Array.isArray(raw)) saved = raw;
     else if(raw && typeof raw==='object') saved = Object.keys(raw).sort((a,b)=>+a-+b).map(k=>raw[k]);
