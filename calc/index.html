@@ -138,7 +138,7 @@
       <div class="stat"><b id="totalSpend">0 ₪</b><span>всего потрачено</span></div>
     </div>
     <table style="margin-top:14px">
-      <thead><tr><th class="dh" title="Пьёт алкоголь">🍷</th><th>Кто</th><th style="text-align:right">Алкоголь</th><th style="text-align:right">Общие траты</th><th style="text-align:right">Всего</th></tr></thead>
+      <thead><tr><th class="dh" title="Пьёт алкоголь">🍷</th><th>Кто</th><th style="text-align:right">Алкоголь ₪</th><th style="text-align:right">Общие траты ₪</th><th style="text-align:right">Всего ₪</th></tr></thead>
       <tbody id="bal"></tbody>
     </table>
     <div class="row btns-row" style="margin-top:12px">
@@ -319,13 +319,13 @@ function render(){
   const totalAll=totalGen+totalAlc;
   const alcPayers=people.filter(p=>p.drinks);                     // кто пьёт алкоголь (галочка 🍷)
 
-  document.getElementById('totalSpend').textContent=fmt(totalAll);
-  document.getElementById('totalGen').textContent=fmt(totalGen);
-  document.getElementById('totalAlc').textContent=fmt(totalAlc);
+  document.getElementById('totalSpend').textContent=fmtRub(totalAll);
+  document.getElementById('totalGen').textContent=fmtRub(totalGen);
+  document.getElementById('totalAlc').textContent=fmtRub(totalAlc);
   // средний чек: общие на всех + алкоголь на тех кто платил за него
   const avgGen = people.length? totalGen/people.length : 0;
   const avgAlc = alcPayers.length? totalAlc/alcPayers.length : 0;
-  document.getElementById('avg').textContent=fmt(avgGen+avgAlc);
+  document.getElementById('avg').textContent=fmtRub(avgGen+avgAlc);
 
   // строки баланса: доля каждого = общие (на всех) + алкоголь (только у плативших за него)
   const rows=[]; people.forEach(p=>{
@@ -338,9 +338,9 @@ function render(){
   document.getElementById('bal').innerHTML=people.map((p,i)=>{
     return `<tr><td class="dc"><input type="checkbox" class="alcChk" data-pid="${i}" ${p.drinks?'checked':''} title="Пьёт алкоголь"></td>
       <td class="nameCell" data-pid="${i}" title="Нажмите, чтобы добавить расход">${esc(p.name)}</td>
-      <td class="num">${fmtRub(p.alc||0)}</td>
-      <td class="num">${fmtRub(p.gen||0)}</td>
-      <td class="num">${fmtRub(rows[i].paid)}</td></tr>`;}).join('');
+      <td class="num">${fmt(p.alc||0)}</td>
+      <td class="num">${fmt(p.gen||0)}</td>
+      <td class="num">${fmt(rows[i].paid)}</td></tr>`;}).join('');
 
   // клики по именам в таблице Итога → открываем попап добавления расхода
   document.querySelectorAll('#bal .nameCell').forEach(td=>{
