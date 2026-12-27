@@ -49,6 +49,13 @@
   input:focus{outline:none;border-color:var(--acc)}
   .row{display:flex;gap:8px;margin-bottom:8px}
   .btns-row button{flex:1;min-width:0}
+  .addBtn{width:100%;padding:12px;font-size:15px;margin-bottom:16px;border-radius:9px;background:#e22;border-color:#e22;color:#fff;font-weight:600;cursor:pointer}
+  body.light .addBtn{background:#e22;border-color:#e22;color:#fff}
+  .memberList{display:none;margin-bottom:16px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .memberList.open{display:block}
+  .memberList a,.memberList button{display:block;width:100%;text-align:left;padding:10px 14px;border:none;background:transparent;color:var(--txt);cursor:pointer;font-size:15px;border-bottom:1px solid var(--line)}
+  .memberList a:last-child,.memberList button:last-child{border-bottom:none}
+  .memberList a:hover,.memberList button:hover{background:rgba(0,0,0,.05)}
   /* --- попап добавления расхода --- */
   .popup{position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
   .popup.open{display:flex}
@@ -129,6 +136,10 @@
     </div>
   </div>
 
+  <!-- выбор участника для добавления траты -->
+  <button class="ghost addBtn" id="addSpendBtn">Добавить трату</button>
+  <div class="memberList" id="memberList"></div>
+
   <div class="card" id="resCard">
     <label class="h" style="text-align:center;display:block;width:100%"><b>Расходы</b></label>
     <div class="stats stats-grid">
@@ -201,6 +212,32 @@ const fmtSmall=n=>`${fmt(n)} <span style="font-size:.6em;margin-left:-2px">₪</
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
 
+
+// --- выбор участника для добавления траты ---
+const addSpendBtn=document.getElementById('addSpendBtn');
+const memberList=document.getElementById('memberList');
+
+function renderMemberList(){
+  memberList.innerHTML=people.map((p,i)=>`<button data-pid="${i}">${esc(p.name)}</button>`).join('');
+  memberList.querySelectorAll('button').forEach(btn=>{
+    btn.onclick=()=>{
+      openPopup(people[Number(btn.dataset.pid)]);
+      memberList.classList.remove('open'); // закрываем список после выбора
+    };
+  });
+}
+
+addSpendBtn.onclick=()=>{
+  renderMemberList();
+  memberList.classList.toggle('open');
+};
+
+// клик вне списка закрывает его
+document.addEventListener('click',e=>{
+  if(!memberList.contains(e.target) && e.target!==addSpendBtn){
+    memberList.classList.remove('open');
+  }
+});
 
 // --- попап подтверждения очистки ---
 const confirmPopup=document.getElementById('confirmPopup');
