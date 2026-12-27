@@ -197,7 +197,7 @@ const MEMBERS=[
 let people=[];
 const fmt=n=>(Math.round(n*100)/100).toLocaleString('ru-RU',{maximumFractionDigits:2});
 const fmtRub=n=>fmt(n)+' ₪';
-const fmtSmall=n=>`${fmt(n)}<span style="font-size:.6em;margin-left:-8px">₪</span>`;
+const fmtSmall=n=>`${fmt(n)} <span style="font-size:.6em;margin-left:-2px">₪</span>`;
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
 
