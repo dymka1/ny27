@@ -157,7 +157,7 @@ let calcRef=null;
 async function initFirebase(){
   try{
     console.log('[FB] загружаю firebase-app.js...');
-    await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+    await loadScript('https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js');
     
     // ищем firebase в разных namespace
     const fb = window.firebase || window._firebase || window.__firebase__ || 
@@ -173,7 +173,7 @@ async function initFirebase(){
     if(!fb) throw new Error('firebase-app не загрузился');
     
     console.log('[FB] загружаю firebase-database.js...');
-    await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js');
+    await loadScript('https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js');
     
     const fb2 = window.firebase || window._firebase || window.__firebase__ || null;
     console.log('[FB] после database.js, firebase =', typeof fb2);
