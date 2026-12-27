@@ -9,9 +9,10 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
-  :root{--bg:#0f172a;--card:#1e293b;--line:#334155;--txt:#e2e8f0;--mut:#94a3b8;--acc:#22c55e;}
-@font-face{font-family:'RussianRail';src:url('russianrail-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-  @font-face{font-family:'RussianRail';src:url('russianrail-bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+    :root{--bg:#0f172a;--card:#1e293b;--line:#334155;--txt:#e2e8f0;--mut:#94a3b8;--acc:#22c55e}
+  /* светлая тема переопределяет те же переменные на body.light (см. ниже) */
+@font-face{font-family:'RussianRail';src:url('../common/russianrail-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:'RussianRail';src:url('../common/russianrail-bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
     *{box-sizing:border-box}
   body{margin:0;font-family:'IBM Plex Sans','RussianRail',system-ui,sans-serif;background:var(--bg);color:var(--txt);padding:24px}
   h1,h2,h3,label.h,b,strong,.stat b{font-family:'RussianRail','IBM Plex Sans',sans-serif}
@@ -21,14 +22,27 @@
   .themeBtn svg{width:24px;height:24px;display:block}
   .themeBtn:hover{transform:scale(1.08)}
   .themeBtn:active{transform:scale(.94)}
+  /* --- светлая тема «Вагон-ресторан» (palette.md) --- */
+  body.light{--bg:#fff;--card:#fff;--line:#eee;--txt:#1a1a1a;--mut:#8f8f8f;--acc:#e22}
   body.light .themeBtn{background:#fff;color:#f22b2c;box-shadow:0 4px 14px rgba(30,41,59,.25)}
 
-  .wrap{max-width:760px;margin:auto}
+  /* светлая тема: поля/кнопки */
+  body.light input,body.light select{background:#fff;border-color:#cfcfcf;color:#1a1a1a}
+  body.light button:not(.themeBtn){background:#e22;border-color:#e22;color:#fff}
+  body.light button.ghost{background:transparent;border-color:#eee;color:#555}
+  body.light .card{box-shadow:none}
+  #settle.card{background:#0b1224;border-color:var(--line)}
+  body.light #settle.card{background:#f7f7f7;border-color:#eee}
+  body.light td .edit{color:#e22}
+  body.light td .save{color:#3a9c48}
+  body.light td .del{color:#b5b5b5}
+  body.light th{color:#8a8a8a}
+    .wrap{max-width:760px;margin:auto}
   h1{font-size:26px;margin:0 0 4px}
   p.sub{color:var(--mut);margin:0 0 20px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
   label.h{display:block;font-weight:600;margin-bottom:8px}
-  input,button{font:inherit;color:inherit;border-radius:9px;border:1px solid var(--line);background:#0b1224;padding:9px 11px}
+  input,button{font:inherit;color:inherit;border-radius:9px;border:1px solid var(--line);background:#0b1224;padding:9px 19px}
   input:focus{outline:none;border-color:var(--acc)}
   .row{display:flex;gap:8px;margin-bottom:8px}
   .row .name{flex:1}.row .amt{width:130px}
@@ -92,7 +106,7 @@
       <thead><tr><th>Кто</th><th style="text-align:right">Потратил</th><th style="text-align:right">Доля</th><th style="text-align:right">Баланс</th></tr></thead>
       <tbody id="bal"></tbody>
     </table>
-    <div id="settle" class="card" style="margin:14px 0 0;background:#0b1224"></div>
+    <div id="settle" class="card" style="margin:14px 0 0"></div>
   </div>
 </div>
 
