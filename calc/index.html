@@ -360,7 +360,7 @@ function render(){
   const transfers=settle(rows);
   const s=document.getElementById('settle');
   if(!transfers.length)s.innerHTML='<label class="h">Кто кому переводит</label><b>Все в расписке идеальны 🎉</b>';
-  else s.innerHTML='<label class="h" style="margin-bottom:4px">Кто кому переводит</label>'+transfers.map(t=>`<div style="padding:3px 0"><span class="recv">${esc(t.from)}</span> → <span class="pay">${esc(t.to)}</span>: <b>${fmt(t.amt)} <span style="font-size:.6em;margin-left:-2px">₪</span></b></div>`).join('');
+  else s.innerHTML='<label class="h" style="margin-bottom:4px">Кто кому переводит</label>'+transfers.map(t=>`<div style="padding:3px 0"><span class="recv">${esc(t.from)}</span> → <span class="pay">${esc(t.to)}</span>: <b>${fmt(t.amt)} <span style="font-size:.7em;margin-left:-2px">₪</span></b></div>`).join('');
 }
 
 // --- accordions (state persisted) ---
