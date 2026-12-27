@@ -238,10 +238,30 @@ body{background:#1a1a1a;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#
     <div class="dish"><span>Кола, тоник, холодный чай</span><span class="c">&nbsp;</span></div>
   </div>
 
-  <!-- удобства: каждый пункт из строки «В вагоне», монохромные SVG -->
-  
-</body>
+  <div class="lb" id="lb"><button class="lb-x" aria-label="Закрыть">×</button><img id="lb-img" src="" alt=""></div>
 
+<script>
+(function(){
+  var lb=document.getElementById('lb'), img=document.getElementById('lb-img');
+  if(!lb||!img){console.warn('лайтбокс не найден');return;}
+  document.querySelectorAll('.dish-link').forEach(function(d){
+    d.addEventListener('click',function(e){
+      e.stopPropagation();
+      var src=d.getAttribute('data-img');
+      console.log('lb open, src=',src);
+      var pre=new Image();
+      pre.onload=function(){console.log('pre loaded',pre.naturalWidth+'x'+pre.naturalHeight)};
+      pre.onerror=function(e){console.error('pre error',e,src)};
+      pre.src=src;
+      img.src=src;
+      lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click',function(e){
+    if(e.target===lb||e.target.classList.contains('lb-x')){lb.classList.remove('open');}
+  });
+})();
+</script>
 
 </body>
 </html>
