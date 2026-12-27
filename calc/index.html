@@ -260,7 +260,8 @@ function renderPopupSum(){
   ppBody.innerHTML='';
   const sum=document.createElement('div'); sum.className='pp-sum';
   const cur=(ppPerson.gen||0)+(ppPerson.alc||0); // текущая сумма участника
-  sum.textContent=fmtRub(cur);
+  const label=document.createElement('span'); label.style.cssText='font-size:14px;color:var(--mut)'; label.textContent='Всего трат на данный момент:';
+  sum.appendChild(label); sum.appendChild(document.createTextNode(' '+fmtRub(cur)));
   ppBody.appendChild(sum);
   const btns=document.createElement('div'); btns.className='pp-btns';
   const addB=document.createElement('button'); addB.textContent='Добавить';
