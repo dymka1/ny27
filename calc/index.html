@@ -154,13 +154,16 @@
 </div>
 
 <script>
-// --- Firebase Realtime DB ---
-const firebaseConfig = {
-  databaseURL: "https://ny27-464af-default-rtdb.europe-west1.firebasedatabase.app"
-};
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
-const calcRef = db.ref('calc');
+// --- Firebase Realtime DB (с fallback на localStorage если CDN не загрузился) ---
+let calcRef=null;
+try{
+  const firebaseConfig = {
+    databaseURL: "https://ny27-464af-default-rtdb.europe-west1.firebasedatabase.app"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+  calcRef = db.ref('calc');
+}catch(e){ console.warn('Firebase недоступен, fallback на localStorage', e); }
 
 // participants list (known ahead). drinksAlcohol=false => не пьёт алкоголь.
 // Финальный список участников (5 групп):
@@ -196,7 +199,8 @@ confirmPopup.addEventListener('click',e=>{if(e.target===confirmPopup)closeConfir
 // --- сохранение/загрузка данных (localStorage) ---
 const DATA_KEY='nyg-data';
 function saveData(){
-  calcRef.set(people);
+  if(calcRef){ calcRef.set(people); }
+  else { localStorage.setItem(DATA_KEY, JSON.stringify(people)); }
   const btn=document.getElementById('saveBtn');
   const old=btn.textContent; btn.textContent='✓ Сохранено'; 
   setTimeout(()=>{btn.textContent=old},1400);
@@ -381,21 +385,34 @@ applyTheme();
 people=MEMBERS.map((m,i)=>({id:i+1, name:m.name, gen:0, alc:0, amount:0, drinks:m.drinks}));
 // при загрузке подмешиваем сохранённые gen/alc (если были), не теряя список участников:
 // загружаем данные из Firebase (асинхронно)
-calcRef.on('value', snap => {
-  const raw = snap.val();
-  // Firebase может вернуть массив или объект с числовыми ключами — нормализуем
-  let saved = [];
-  if(Array.isArray(raw)) saved = raw;
-  else if(raw && typeof raw==='object') saved = Object.keys(raw).sort((a,b)=>+a-+b).map(k=>raw[k]);
-  if(saved.length){
-    people.forEach(p=>{p.gen=0;p.alc=0});
-    saved.forEach(sp=>{
-      const p=people.find(x=>x.name===sp.name);
-      if(p){ p.gen=sp.gen||0; p.alc=sp.alc||0; }
-    });
-  }
-  render();
-});
+if(calcRef){
+  calcRef.on('value', snap => {
+    const raw = snap.val();
+    let saved = [];
+    if(Array.isArray(raw)) saved = raw;
+    else if(raw && typeof raw==='object') saved = Object.keys(raw).sort((a,b)=>+a-+b).map(k=>raw[k]);
+    if(saved.length){
+      people.forEach(p=>{p.gen=0;p.alc=0});
+      saved.forEach(sp=>{
+        const p=people.find(x=>x.name===sp.name);
+        if(p){ p.gen=sp.gen||0; p.alc=sp.alc||0; }
+      });
+    }
+    render();
+  });
+}else{
+  // fallback: читаем из localStorage
+  try{
+    const saved=JSON.parse(localStorage.getItem(DATA_KEY)||'null');
+    if(saved && Array.isArray(saved)){
+      people.forEach(p=>{p.gen=0;p.alc=0});
+      saved.forEach(sp=>{
+        const p=people.find(x=>x.name===sp.name);
+        if(p){ p.gen=sp.gen||0; p.alc=sp.alc||0; }
+      });
+    }
+  }catch(e){}
+}
 
 applyAcc();
 render();
