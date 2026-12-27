@@ -156,9 +156,16 @@
 let calcRef=null;
 async function initFirebase(){
   try{
-    // загружаем SDK динамически
+    // загружаем SDK динамически и ждём пока window.firebase определится
     await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
     await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js');
+    // ждём пока firebase реально доступен в window
+    let attempts=0;
+    while(!window.firebase && attempts<50){ 
+      await new Promise(r=>setTimeout(r,20)); 
+      attempts++;
+    }
+    if(!window.firebase) throw new Error('firebase не загрузился');
     const firebaseConfig = {
       databaseURL: "https://ny27-464af-default-rtdb.europe-west1.firebasedatabase.app"
     };
