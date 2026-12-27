@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Новый год: деление расходов</title>
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--line:#334155;--txt:#e2e8f0;--mut:#94a3b8;--acc:#22c55e;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--txt);padding:24px;}
+  .wrap{max-width:760px;margin:auto}
+  h1{font-size:26px;margin:0 0 4px}
+  p.sub{color:var(--mut);margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+  label.h{display:block;font-weight:600;margin-bottom:8px}
+  input,button{font:inherit;color:inherit;border-radius:9px;border:1px solid var(--line);background:#0b1224;padding:9px 11px}
+  input:focus{outline:none;border-color:var(--acc)}
+  .row{display:flex;gap:8px;margin-bottom:8px}
+  .row .name{flex:1}.row .amt{width:130px}
+  button{cursor:pointer;background:#2563eb;border-color:#2563eb;font-weight:600}
+  button.ghost{background:transparent;border-color:var(--line)}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);font-size:14px}
+  th{color:var(--mut);font-weight:600}
+  td .del{background:none;border:none;color:#f87171;cursor:pointer;padding:0;font-size:15px}
+  td .edit{background:none;border:none;color:#93c5fd;cursor:pointer;padding:0;font-size:14px;margin-right:6px}
+  tr.editing td{padding:2px 8px}
+  input.eName{width:100%;font-size:14px;padding:5px 8px}
+  input.eAmt{width:110px;font-size:14px;padding:5px 8px;text-align:right}
+  td .save{background:none;border:none;color:#4ade80;cursor:pointer;padding:0;font-size:15px;margin-right:6px}
+  .stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:12px}
+  .stat b{font-size:22px;display:block}
+  .stat span{color:var(--mut);font-size:13px}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .pay{color:#4ade80}.recv{color:#fbbf24}.zero{color:var(--mut)}
+  label.h.acc{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;margin-bottom:0}
+  .card.collapsed > *:not(label.h){display:none}
+  .arrow{color:var(--mut);font-size:13px;display:inline-block;width:14px}
+  label.h.acc[aria-expanded="true"] .arrow::before{content:"▼"}
+  label.h.acc[aria-expanded="false"] .arrow::before{content:"▶"}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🎄 Новый год — деление расходов</h1>
+  <p class="sub">Вписывайте имена и суммы, каждый купил. В конце — средняя сумма и кто кому должен.</p>
+
+  <div class="card">
+    <label class="h">Добавить участника / расход</label>
+    <div style="margin-top:10px">
+      <div class="row">
+        <input class="name" id="nameIn" placeholder="Имя (например, Ваня)">
+        <input class="amt" id="amtIn" type="number" step="0.01" min="0" placeholder="Сумма ₽">
+      </div>
+      <div class="row">
+        <button id="addBtn">Добавить</button>
+        <button class="ghost" id="demoBtn">Пример</button>
+        <button class="ghost" id="clearBtn">Очистить всё</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <label class="h acc" data-acc="rows"><span class="arrow"></span><b>Участники и расходы</b></label>
+    <table style="margin-top:10px"><thead><tr><th>Кто</th><th style="text-align:right">Потратил</th><th></th></tr></thead>
+    <tbody id="rows"></tbody></table>
+  </div>
+
+  <div class="card" id="resCard" style="display:none">
+    <label class="h acc" data-acc="res"><span class="arrow"></span><b>Итог</b></label>
+    <div class="stats">
+      <div class="stat"><b id="totalSpend">0 ₽</b><span>всего потрачено</span></div>
+      <div class="stat"><b id="avg">0 ₽</b><span>средний чек на человека</span></div>
+    </div>
+    <table style="margin-top:14px">
+      <thead><tr><th>Кто</th><th style="text-align:right">Потратил</th><th style="text-align:right">Доля</th><th style="text-align:right">Баланс</th></tr></thead>
+      <tbody id="bal"></tbody>
+    </table>
+    <div id="settle" class="card" style="margin:14px 0 0;background:#0b1224"></div>
+  </div>
+</div>
+
+<script>
+let people=[]; // {id,name,amount}
+let editingId=null;
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽';
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+function add(){
+  const n=document.getElementById('nameIn'), a=document.getElementById('amtIn');
+  if(!n.value.trim())return n.focus();
+  people.push({id:Date.now()+Math.random(), name:n.value.trim(), amount:parseFloat(a.value)||0});
+  n.value='';a.value='';render();n.focus();
+}
+function del(id){if(editingId===id)editingId=null;people=people.filter(p=>p.id!==id);render();}
+function saveEdit(id){
+  const p=people.find(x=>x.id===id); if(!p)return;
+  const n=document.getElementById('eN'), a=document.getElementById('eA');
+  const name=n.value.trim(); if(name)p.name=name;
+  const amt=parseFloat(a.value); if(!isNaN(amt)&&amt>=0)p.amount=Math.round(amt*100)/100;
+  editingId=null; render();
+}
+document.getElementById('addBtn').onclick=add;
+document.getElementById('clearBtn').onclick=()=>{people=[];editingId=null;render()};
+document.getElementById('demoBtn').onclick=()=>{
+  people=[{id:1,name:'Ваня',amount:2000},{id:2,name:'Лиза',amount:1500},{id:3,name:'Гоша',amount:800},{id:4,name:'Милана',amount:3700}];editingId=null;render();};
+document.getElementById('amtIn').addEventListener('keydown',e=>{if(e.key==='Enter')add()});
+document.getElementById('nameIn').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('amtIn').focus()});
+
+function settle(rows){ // rows: [{name,paid,share}] in cents; greedy fewest transfers
+  const debt=[], cred=[];
+  rows.forEach(p=>{const r=Math.round((p.share-p.paid)*100); if(r>0)debt.push({name:p.name,c:r}); else if(r<0)cred.push({name:p.name,d:-r});});
+  debt.sort((a,b)=>b.c-a.c); cred.sort((a,b)=>b.d-a.d);
+  const out=[]; let i=0,j=0;
+  while(i<debt.length&&j<cred.length){
+    const pay=Math.min(debt[i].c,cred[j].d)/100;
+    if(pay>0.004)out.push({from:debt[i].name,to:cred[j].name,amt:pay});
+    debt[i].c-=Math.round(pay*100); cred[j].d-=Math.round(pay*100);
+    i+=debt[i].c===0?1:0; j+=cred[j].d===0?1:0;
+  }
+  return out;
+}
+
+function render(){
+  const tb=document.getElementById('rows'); tb.innerHTML='';
+  people.forEach(p=>{
+    const tr=document.createElement('tr');
+    if(editingId===p.id){
+      // --- edit mode: inputs created directly, values set on creation ---
+      const nIn=document.createElement('input');
+      nIn.className='eName'; nIn.type='text'; nIn.value=p.name;
+      const aIn=document.createElement('input');
+      aIn.className='eAmt'; aIn.type='number'; aIn.step='0.01'; aIn.min='0'; aIn.value=p.amount;
+      const tdN=document.createElement('td'); tdN.appendChild(nIn); tr.appendChild(tdN);
+      const tdA=document.createElement('td'); tdA.style.textAlign='right'; tdA.appendChild(aIn); tr.appendChild(tdA);
+      const tdB=document.createElement('td');
+      const sv=document.createElement('button'); sv.className='save'; sv.textContent='✓'; sv.title='Сохранить';
+      sv.onclick=()=>{
+        const name=nIn.value.trim(); if(name)p.name=name;
+        const amt=parseFloat(aIn.value); if(!isNaN(amt)&&amt>=0)p.amount=Math.round(amt*100)/100;
+        editingId=null; render();
+      };
+      const dl=document.createElement('button'); dl.className='del'; dl.textContent='✕'; dl.title='Отмена';
+      dl.onclick=()=>{editingId=null;render();};
+      tdB.appendChild(sv); tdB.appendChild(dl); tr.appendChild(tdB);
+      nIn.addEventListener('keydown',e=>{if(e.key==='Enter')sv.click()});
+      aIn.addEventListener('keydown',e=>{if(e.key==='Enter')sv.click()});
+    } else {
+      const tdN=document.createElement('td'); tdN.textContent=p.name; tr.appendChild(tdN);
+      const tdA=document.createElement('td'); tdA.style.textAlign='right'; tdA.textContent=fmt(p.amount); tr.appendChild(tdA);
+      const tdB=document.createElement('td');
+      const eb=document.createElement('button'); eb.className='edit'; eb.textContent='✏️'; eb.title='Редактировать';
+      eb.onclick=()=>{editingId=p.id;render();};
+      const dl=document.createElement('button'); dl.className='del'; dl.textContent='✕'; dl.onclick=()=>del(p.id);
+      tdB.appendChild(eb); tdB.appendChild(dl); tr.appendChild(tdB);
+    }
+    tb.appendChild(tr);
+  });
+
+  const resCard=document.getElementById('resCard');
+  if(!people.length){resCard.style.display='none';return;}
+  resCard.style.display='block';
+  const total=people.reduce((s,p)=>s+p.amount,0), avg=total/people.length;
+  document.getElementById('totalSpend').textContent=fmt(total);
+  document.getElementById('avg').textContent=fmt(avg);
+
+  const rows=[]; people.forEach(p=>{const share=Math.round(avg*100)/100;rows.push({name:p.name,paid:Math.round(p.amount*100)/100,share,balance:(p.amount-share)});});
+  document.getElementById('bal').innerHTML=people.map((p,i)=>{
+    const b=rows[i].balance, cls=b>0?'pay':b<0?'recv':'zero';
+    return `<tr><td>${esc(p.name)}</td><td class="num">${fmt(p.amount)}</td>
+      <td class="num">${fmt(avg)}</td>
+      <td class="num ${cls}">${b>=0?'+':''}${fmt(b)}</td></tr>`;}).join('');
+
+  const transfers=settle(rows);
+  const s=document.getElementById('settle');
+  if(!transfers.length)s.innerHTML='<label class="h">Кто кому переводит</label><b>Все в расписке идеальны 🎉</b>';
+  else s.innerHTML='<label class="h" style="margin-bottom:4px">Кто кому переводит</label>'+transfers.map(t=>`<div style="padding:3px 0"><span class="recv">${esc(t.from)}</span> → <span class="pay">${esc(t.to)}</span>: <b>${fmt(t.amt)}</b></div>`).join('');
+}
+
+// --- accordions (state persisted) ---
+const ACC_KEY='nyg-acc';
+let accState=JSON.parse(localStorage.getItem(ACC_KEY)||'{}'); // {add:bool,rows:bool,res:bool}; undefined = открыт
+function applyAcc(){
+  document.querySelectorAll('label.h.acc').forEach(l=>{
+    const open = l.dataset.acc==='res' ? (accState.res!==false) : accState[l.dataset.acc]!==false;
+    // res card may be hidden entirely; keep same rule: default open
+    l.setAttribute('aria-expanded',open);
+    l.closest('.card').classList.toggle('collapsed',!open);
+  });
+}
+document.querySelectorAll('label.h.acc').forEach(l=>{
+  l.addEventListener('click',()=>{
+    const key=l.dataset.acc;
+    accState[key]=!(accState[key]!==false);
+    localStorage.setItem(ACC_KEY,JSON.stringify(accState));
+    applyAcc();
+  });
+});
+
+applyAcc();
+render();
+</script>
+</body>
+</html>
