@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Новогоднее меню — Версия 2</title>
+<link rel="stylesheet" href="../common/theme-toggle.css">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
 @font-face{font-family:'RussianRail G Pro';src:url('../common/russianrail-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:block}
@@ -11,41 +12,41 @@
   h1,h2,h3,label.h,b,strong,.stat b{font-family:'RussianRail','IBM Plex Sans',sans-serif}
 h1{font-size:26px;margin:0 0 4px;font-weight:700}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#fff;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#161513;-webkit-font-smoothing:antialiased;line-height:1.25}
+body{background:var(--bg);font-family:'IBM Plex Sans',system-ui,sans-serif;color:var(--txt);-webkit-font-smoothing:antialiased;line-height:1.25}
 
 /* --- ЛИСТ --- */
 /* --- заголовок из calc: 1 в 1 --- */
-.page{margin:0 auto 26px;background:#fff;position:relative;padding:25px 23px 21px}
+.page{margin:0 auto 26px;background:var(--card);color:var(--txt);position:relative;padding:25px 23px 21px}
 
 /* --- шапка: надпись слева + логотип справа --- */
 /* --- шапка: надпись слева + логотип справа --- */
 .head-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px}
-.etkt{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:#3a3a3a;line-height:1.5}
+.etkt{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--txt);line-height:1.5}
 .logo{display:inline-flex}
 .logo svg{width:58px;height:62px}
 
 
 /* --- номер билета с чертой --- */
-.bk-num{font-family:'IBM Plex Mono',monospace;font-weight:700;letter-spacing:.04em;font-size:15px;border-bottom:1.5px solid #ddd;padding-bottom:9px;margin-bottom:18px;letter-spacing:.02em}
+.bk-num{font-family:'IBM Plex Mono',monospace;font-weight:700;letter-spacing:.04em;font-size:15px;border-bottom:1.5px solid var(--line);padding-bottom:9px;margin-bottom:18px;letter-spacing:.02em}
 
 /* --- пассажир --- */
-.pass-row{display:flex;justify-content:space-between;align-items:baseline;font-size:10px;color:#3a3a3a;margin-bottom:6px}
+.pass-row{display:flex;justify-content:space-between;align-items:baseline;font-size:10px;color:var(--txt);margin-bottom:6px}
 .pass-row .cap{text-transform:uppercase;letter-spacing:.1em;font-weight:600}
-.pax-name{font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:30px;font-weight:800;line-height:1.1;border-bottom:1.5px solid #ddd;padding-bottom:14px;margin-bottom:20px}
+.pax-name{font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:30px;font-weight:800;line-height:1.1;border-bottom:1.5px solid var(--line);padding-bottom:14px;margin-bottom:20px}
 
 /* --- штрихкод + регистрация --- */
 .bc-wrap{text-align:center;padding:24px 0 16px;position:relative}
 .reg-text{font-size:12px;font-weight:600;line-height:1.4;margin-top:8px;padding-bottom:36px}
 
 /* --- отмена регистрации --- */
-.cancel-line{display:flex;align-items:center;gap:7px;border-bottom:1px solid #e5e5e5;padding:9px 0 14px;font-size:10px;color:#3a3a3a;margin-bottom:20px}
+.cancel-line{display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--line);padding:9px 0 14px;font-size:10px;color:var(--txt);margin-bottom:20px}
 .cancel-line .ic{font-size:12px;line-height:1}
 
 /* --- красная рамка поезд/вагон/место (на всю ширину) --- */
 .train-box{border:1.5px solid #e22;border-radius:8px;padding:13px 16px;display:flex;justify-content:space-between;gap:3px;margin-bottom:26px}
-.tb-col .cap{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:#8a8a8a;margin-bottom:4px}
+.tb-col .cap{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--mut);margin-bottom:4px}
 .tb-col .big{font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:22px;font-weight:800;line-height:1}
-.tb-col .sub{font-size:10px;color:#8f8f8f;margin-top:5px;max-width:120px;line-height:1.25}
+.tb-col .sub{font-size:10px;color:var(--mut);margin-top:5px;max-width:120px;line-height:1.25}
 
 /* --- маршрут --- */
 .journey{display:flex;align-items:stretch;gap:14px}
@@ -54,8 +55,8 @@ body{background:#fff;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#161
 /* верх линии по слову «МЫ» (низ строки даты), низ — по времени 00:00 */
 .route-line{align-self:stretch;margin-top:30px}
 .time-block .t{font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:22px;font-weight:800;line-height:1}
-.time-block .lab{font-size:10px;color:#8f8f8f;margin-top:4px;text-transform:none;line-height:1.3}
-.date-chip{display:inline-block;border:1px solid #ccc;border-radius:5px;font-size:9px;padding:1px 5px;margin-left:2px;vertical-align:middle;color:#555;position:relative;top:-1px}
+.time-block .lab{font-size:10px;color:var(--mut);margin-top:4px;text-transform:none;line-height:1.3}
+.date-chip{display:inline-block;border:1px solid var(--line);border-radius:5px;font-size:9px;padding:1px 5px;margin-left:2px;vertical-align:middle;color:var(--mut);position:relative;top:-1px}
 
 /* вертикальная красная линия маршрута */
 .route-line{position:relative;width:5px;background:#e22;margin-left:6px;margin-right:6px;margin-bottom:29px}
@@ -65,61 +66,92 @@ body{background:#fff;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#161
 .station-col{flex:1}
 .st-block{margin-bottom:34px;position:relative}
 .st-block:last-child{margin-bottom:0}
-.st-date{font-size:12px;font-weight:700;color:#555}
+.st-date{font-size:12px;font-weight:700;color:var(--mut)}
 .st-name{font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:22px;font-weight:700;line-height:1.15;margin-top:3px;letter-spacing:.01em}
-.st-sub{font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:15px;font-weight:600;color:#b8b8b8;line-height:1.1}
+.st-sub{font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:15px;font-weight:600;color:var(--mut);line-height:1.1}
 
 /* --- время в пути (статистика) --- */
-.stats-row{display:flex;justify-content:space-between;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5;padding:9px 0;margin-top:21px}
+.stats-row{display:flex;justify-content:space-between;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;margin-top:21px}
 .stat{text-align:center}
-.stat .cap{font-size:10px;color:#8a8a8a;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.stat .cap{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
 .stat .val{font-size:12px;font-weight:800;line-height:1}
 
 /* --- разделитель-пунктир --- */
-.dotted{border:none;margin:26px 0 18px;height:20px;background-image:radial-gradient(circle at center,#cfcfcf 15%,transparent 16%),radial-gradient(circle at center,#cfcfcf 15%,transparent 16%);background-size:7px 4.86px,7px 4.86px;background-position:0 2.43px,3.5px 0;background-repeat:repeat}
+.dotted{border:none;margin:26px 0 18px;height:20px;background-image:radial-gradient(circle at center,var(--dot-line) 15%,transparent 16%),radial-gradient(circle at center,var(--dot-line) 15%,transparent 16%);background-size:7px 4.86px,7px 4.86px;background-position:0 2.43px,3.5px 0;background-repeat:repeat}
 
 /* --- секции меню --- */
-.mk-clickable{font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;font-weight:400;color:#8f8f8f;margin-top:4px;margin-bottom:24px}
+.mk-clickable{display:flex;align-items:center;gap:8px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;font-weight:400;color:var(--mut);margin-top:4px;margin-bottom:24px}
+.mk-clickable svg.ptr{width:20px;height:20px;flex:none;color:#e22}
+body:not(.light) .mk-clickable svg.ptr{color:#2563eb}
 .menu-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
 .menu-head .cls{font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:26px;font-weight:800;line-height:1.1}
-.menu-head .tariff{display:inline-flex;align-items:center;gap:2px;font-size:13px;color:#8f8f8f;text-transform:none}
+.menu-head .tariff{display:inline-flex;align-items:center;gap:2px;font-size:13px;color:var(--mut);text-transform:none}
 .menu-head .tariff b{font-weight:inherit}
 .menu-head .tariff svg{width:14px;height:14px;flex:none;color:#e22}
 
-.sec{margin-bottom:14px;border-top:1px solid #eee;padding-top:10px}
+.sec{margin-bottom:14px;border-top:1px solid var(--line);padding-top:10px}
 .sec:first-of-type{border-top:none}
 .sec-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#e22;margin-bottom:6px}
-.dish{display:flex;justify-content:space-between;gap:12px;padding:4.5px 0;border-bottom:1px dotted #ddd;font-size:16px;line-height:1.3}
+.dish{display:flex;justify-content:space-between;gap:12px;padding:4.5px 0;border-bottom:1px dotted var(--line);font-size:16px;line-height:1.3}
 .dish:last-child{border-bottom:none}
-.dish .c{color:#8f8f8f;font-size:13px;white-space:nowrap;text-align:right;padding-top:2.5px}
+.dish .c{color:var(--mut);font-size:13px;white-space:nowrap;text-align:right;padding-top:2.5px}
 
 /* --- удобства (как у РЖД): SVG-иконка / ✓-✗ / подпись --- */
 .amenities{display:flex;justify-content:space-between;gap:8px;margin:20px 0 4px}
 .am{text-align:center;width:56px;flex-shrink:1}
-.am .ic{height:30px;display:flex;align-items:center;justify-content:center;color:#161513}
-.am .ic svg{width:26px;height:26px;stroke:#161513;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.am .ic{height:30px;display:flex;align-items:center;justify-content:center;color:var(--txt)}
+.am .ic svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .am .mk{font-size:10px;font-weight:700;margin-top:4px;line-height:1}
-.am.on .mk{color:#e22} .am.off .mk{color:#b8b8b8}
-.am .cap{font-size:10px;color:#8f8f8f;margin-top:3px;line-height:1.2}
+.am.on .mk{color:var(--acc)} .am.off .mk{color:var(--mut)}
+.am .cap{font-size:10px;color:var(--mut);margin-top:3px;line-height:1.2}
 
 /* --- заметки про вагон --- */
-.wagon-notes{margin-top:16px;border-bottom:1px solid #e5e5e5;padding-bottom:14px}
-.wagon-notes .wn{font-size:12px;color:#3a3a3a;line-height:1.45;font-weight:600}
+.wagon-notes{margin-top:16px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.wagon-notes .wn{font-size:12px;color:var(--txt);line-height:1.45;font-weight:600}
 .wn b{font-weight:800}
 
 /* --- подтверждение --- */
-.confirm-txt{font-size:10px;color:#6a6a6a;line-height:1.45;margin:16px 0 14px;text-align:justify}
+.confirm-txt{font-size:10px;color:var(--mut);line-height:1.45;margin:16px 0 14px;text-align:justify}
 
 /* --- подвал: две колонки реквизитов --- */
-.foot-grid{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #e5e5e5;padding-top:12px;font-size:10px;color:#3a3a3a;line-height:1.6}
+.foot-grid{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:12px;font-size:10px;color:var(--txt);line-height:1.6}
 .foot-grid .fg b{font-weight:700}
 .foot-grid .rt{text-align:right}
 
 /* --- боковая вертикальная надпись справа --- */
 
 /* --- боковая вертикальная надпись (данные из красной рамки) --- */
-.side-txt{position:absolute;right:6px;top:128px;writing-mode:vertical-rl;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:10px;color:#8f8f8f;letter-spacing:.14em;text-transform:uppercase}
-.side-txt b{font-weight:600;color:#161513}
+.side-txt{position:absolute;right:6px;top:128px;writing-mode:vertical-rl;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:10px;color:var(--mut);letter-spacing:.14em;text-transform:uppercase}
+.side-txt b{font-weight:600;color:var(--txt)}
+
+/* --- тёмная тема: красные акценты становятся синими, лист сливается с фоном --- */
+body:not(.light) .page{background:transparent}
+body:not(.light) .train-box{border-color:#2563eb}
+body:not(.light) .route-line{background:#2563eb}
+body:not(.light) .route-line::before,body:not(.light) .route-line::after{background:#2563eb}
+body:not(.light) .sec-title{color:#2563eb}
+body:not(.light) .menu-head .tariff svg{color:#2563eb}
+body:not(.light) .dish-link:hover span:first-child{color:#1d4ed8}
+
+/* --- темы (палитра из common/palette.md) --- */
+:root{/* тёмная */
+  --bg:#0f172a;      /* фон страницы */
+  --card:#1e293b;    /* карточка/лист */
+  --line:#334155;    /* рамка/разделитель */
+  --txt:#e2e8f0;     /* основной текст */
+  --mut:#94a3b8;     /* вторичный текст */
+  --dot-line:#475569;/* пунктир-разделитель (тёмный) */
+  --acc:#22c55e;     /* акцент (фокус) */
+}
+body.light{   /* светлая «Вагон-ресторан» — дефолт */
+  --dot-line:#cfcfcf;
+  --bg:#fff;      /* фон страницы */
+  --card:#fff;    /* карточка/лист */
+  --line:#eee;    /* разделитель секций */
+  --txt:#1a1a1a;  /* основной текст */
+  --mut:#8f8f8f;  /* вторичный текст */
+  --acc:#e22;     /* красный акцент */
+}
 
 @media print{@page{size:430px 1600px;margin:0}body{background:#fff}.page{box-shadow:none;border-radius:0}}
 
@@ -130,76 +162,21 @@ body{background:#fff;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#161
 .lb.open{display:flex!important}
 .lb img{max-width:min(80vw,430px);width:100%;height:auto;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 .lb .lb-x{position:absolute;top:16px;right:20px;color:#fff;font-size:26px;line-height:1;background:none;border:none;cursor:pointer;padding:8px}
+body.light .lb .lb-x{background:transparent}
 
 </style>
 </head>
 <body>
 
 
+<button id="themeBtn" class="themeBtn" aria-label="Сменить тему"></button>
+
 <div class="page">
 <div class="menu-head">
     <span class="cls">Меню вагона-ресторана</span>
-    <span class="tariff"><svg fill="currentColor" height="800px" width="800px" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
-	 viewBox="0 0 502 502" xml:space="preserve">
-<g>
-	<g>
-		<g>
-			<path d="M461.63,251.914l-15.038-34.207c-0.89-2.026-1.879-4.035-2.938-5.968c-6.272-11.469-16.565-20.103-28.981-24.313
-				c-12.377-4.196-25.794-3.636-37.784,1.578l-5.795,2.52l-7.405-16.845c-0.001-0.002-0.002-0.005-0.003-0.007l-5.456-12.41
-				c-4.662-10.604-13.188-18.74-24.007-22.907c-10.766-4.146-22.478-3.845-32.987,0.846l-19.228,8.33
-				c-3.557-5.06-7.877-8.921-12.914-11.528c-10.521-5.445-23.178-4.987-37.621,1.363l-13.759,6.048l-17.81-40.514
-				c-7.25-16.493-20.706-27.81-36.916-31.05c-15.239-3.046-30.755,1.265-41.51,11.53c-16.139,15.402-20.776,38.528-11.822,58.895
-				l67.466,154.435c-5.649-1.143-11.602-1.666-17.643-1.519c-15.691,0.387-29.8,5.377-39.247,13.79
-				c-0.62,0.402-1.203,0.878-1.737,1.428c-9.494,9.777-14.174,21.604-13.537,34.201c0.797,15.743,9.79,31.268,26.006,44.898
-				c0.082,0.069,0.165,0.137,0.25,0.203l138.681,109.147c1.794,1.413,3.979,2.142,6.186,2.142c1.362,0,2.732-0.278,4.023-0.846
-				l198.672-87.337c3.425-1.505,5.723-4.797,5.956-8.531l1.081-17.312C488.713,341.548,480.351,294.499,461.63,251.914z
-				 M465.853,386.728l-0.702,11.231L277.55,480.431L143.715,375.097c-11.612-9.796-18.28-20.623-18.78-30.498
-				c-0.324-6.402,1.87-12.364,6.526-17.748c0.336-0.267,0.658-0.558,0.964-0.873c11.971-12.329,41.824-13.181,57.414-1.748
-				l34.447,33.084c1.939,1.862,4.434,2.788,6.926,2.788c2.627,0,5.25-1.029,7.214-3.073c3.826-3.983,3.698-10.314-0.285-14.14
-				l-33.516-32.191l-76.648-175.452c-6.717-15.28-0.627-28.821,7.313-36.398c5.953-5.682,15.066-8.129,23.782-6.386
-				c9.87,1.973,17.87,8.893,22.527,19.486l58.06,132.072c1.647,3.747,5.313,5.978,9.16,5.978c1.344,0,2.71-0.272,4.019-0.848
-				c5.056-2.223,7.353-8.123,5.13-13.179l-32.201-73.249l13.76-6.049c8.636-3.795,15.493-4.438,20.379-1.909
-				c3.458,1.79,6.373,5.338,8.663,10.546l34.24,77.888c1.647,3.747,5.313,5.978,9.16,5.978c1.344,0,2.71-0.272,4.019-0.848
-				c5.056-2.223,7.353-8.123,5.13-13.179l-30.194-68.685l18.32-7.937c0.039-0.017,0.077-0.033,0.115-0.051
-				c5.625-2.521,11.904-2.685,17.681-0.46c5.809,2.237,10.385,6.602,12.886,12.292l40.687,92.565
-				c1.647,3.747,5.313,5.978,9.16,5.978c1.344,0,2.71-0.272,4.019-0.848c5.056-2.222,7.353-8.123,5.13-13.179l-19.779-44.992
-				l5.722-2.488c15.467-6.727,33.2-0.713,41.244,13.994c0.783,1.431,1.514,2.916,2.173,4.416l15.039,34.208
-				C460.762,299.638,468.554,343.473,465.853,386.728z"/>
-			<path d="M426.561,384.075l-9.865,4.327c-5.058,2.218-7.359,8.116-5.141,13.174c1.645,3.751,5.313,5.986,9.163,5.986
-				c1.341,0,2.705-0.271,4.011-0.845l9.865-4.327c5.058-2.218,7.359-8.116,5.141-13.174
-				C437.518,384.158,431.62,381.856,426.561,384.075z"/>
-			<path d="M386.77,401.751l-105.353,46.208c-5.058,2.218-7.359,8.116-5.141,13.174c1.645,3.751,5.313,5.986,9.163,5.986
-				c1.341,0,2.705-0.271,4.011-0.844l105.353-46.209c5.058-2.218,7.359-8.116,5.141-13.174
-				C397.727,401.835,391.83,399.533,386.77,401.751z"/>
-			<path d="M127.017,45.197c0.976,4.727,5.139,7.98,9.783,7.98c0.67,0,1.351-0.068,2.032-0.208
-				c5.409-1.117,8.888-6.407,7.771-11.816l-6.85-33.174c-1.116-5.408-6.408-8.885-11.815-7.771
-				c-5.409,1.116-8.888,6.406-7.771,11.815L127.017,45.197z"/>
-			<path d="M41.035,46.913c2.909-4.696,1.459-10.859-3.236-13.767l-6.907-4.277c-4.696-2.909-10.859-1.46-13.767,3.236
-				c-2.909,4.696-1.459,10.859,3.236,13.767l6.907,4.277c1.64,1.016,3.459,1.5,5.256,1.5C35.871,51.649,39.143,49.968,41.035,46.913
-				z"/>
-			<path d="M60.454,72.245l21.332,14.031c1.694,1.114,3.6,1.646,5.486,1.646c3.253,0,6.443-1.585,8.365-4.506
-				c3.035-4.614,1.754-10.815-2.86-13.85L71.444,55.535c-4.615-3.035-10.815-1.754-13.85,2.86
-				C54.559,63.009,55.84,69.21,60.454,72.245z"/>
-			<path d="M86.622,135.491c-1.117-5.408-6.405-8.886-11.816-7.771l-33.174,6.85c-5.409,1.116-8.888,6.406-7.771,11.815
-				c0.976,4.727,5.139,7.98,9.783,7.98c0.67,0,1.351-0.068,2.033-0.208l33.174-6.85C84.26,146.19,87.739,140.9,86.622,135.491z"/>
-			<path d="M111.775,186.982c-4.615-3.036-10.816-1.754-13.85,2.86l-18.614,28.301c-3.035,4.614-1.754,10.815,2.86,13.85
-				c1.694,1.114,3.6,1.646,5.486,1.646c3.253,0,6.443-1.585,8.364-4.506l18.614-28.301
-				C117.67,196.218,116.389,190.017,111.775,186.982z"/>
-			<path d="M221.355,105.18c0.976,4.726,5.139,7.979,9.783,7.979c0.67,0,1.35-0.068,2.033-0.208l22.116-4.567
-				c5.409-1.117,8.888-6.407,7.771-11.816c-1.117-5.409-6.406-8.888-11.816-7.771l-22.116,4.567
-				C223.717,94.481,220.238,99.771,221.355,105.18z"/>
-			<path d="M293.34,100.315c0.67,0,1.351-0.068,2.033-0.208l6.912-1.427c5.409-1.117,8.888-6.407,7.771-11.816
-				c-1.117-5.408-6.404-8.887-11.816-7.771l-6.912,1.427c-5.409,1.117-8.888,6.407-7.771,11.816
-				C284.533,97.062,288.696,100.315,293.34,100.315z"/>
-			<path d="M190.907,61.982c1.694,1.114,3.6,1.646,5.486,1.646c3.253,0,6.444-1.585,8.364-4.506l18.614-28.301
-				c3.035-4.614,1.754-10.815-2.86-13.85c-4.615-3.036-10.816-1.754-13.85,2.86l-18.614,28.301
-				C185.012,52.746,186.293,58.947,190.907,61.982z"/>
-		</g>
-	</g>
-</g>
-</svg>Кликабельно</span></span>
   </div>
-    <div class="mk-clickable">Кликабельно</div>
+
+<div class="mk-clickable"><svg class="ptr" fill="currentColor" viewBox="0 0 502 502" xmlns="http://www.w3.org/2000/svg"><g><path d="M461.63,251.914l-15.038-34.207c-.89-2.026-1.879-4.035-2.938-5.968-6.272-11.469-16.565-20.103-28.981-24.313-12.377-4.196-25.794-3.636-37.784 1.578l-5.795 2.52-7.405-16.845c-.001-.002-.002-.005-.003-.007l-5.456-12.41c-4.662-10.604-13.188-18.74-24.007-22.907-10.766-4.146-22.478-3.845-32.987 .846l-19.228 8.33c-3.557-5.06-7.877-8.921-12.914-11.528-10.521-5.445-23.178-4.987-37.621 1.363l-13.759 6.048-17.81-40.514c-7.25-16.493-20.706-27.81-36.916-31.05-15.239-3.046-30.755 1.265-41.51 11.53-16.139 15.402-20.776 38.528-11.822 58.895l67.466 154.435c-5.649-1.143-11.602-1.666-17.643-1.519-15.691 .387-29.8 5.377-39.247 13.79-.62 .402-1.203 .878-1.737 1.428-9.494 9.777-14.174 21.604-13.537 34.201 .797 15.743 9.79 31.268 26.006 44.898 .082 .069 .165 .137 .25 .203l138.681 109.147c1.794 1.413 3.979 2.142 6.186 2.142 1.362 0 2.732-.278 4.023-.846l198.672-87.337c3.425-1.505 5.723-4.797 5.956-8.531l1.081-17.312C488.713,341.548,480.351,294.499,461.63,251.914zM465.853,386.728l-.702 11.231L277.55,480.431 143.715 375.097c-11.612-9.796-18.28-20.623-18.78-30.498-.324-6.402 1.87-12.364 6.526-17.748 .336-.267 .658-.558 .964-.873 11.971-12.329 41.824-13.181 57.414-1.748l34.447 33.084c1.939 1.862 4.434 2.788 6.926 2.788 2.627 0 5.25-1.029 7.214-3.073 3.826-3.983 3.698-10.314-.285-14.14l-33.516-32.191-76.648-175.452c-6.717-15.28-.627-28.821 7.313-36.398 5.953-5.682 15.066-8.129 23.782-6.386 9.87 1.973 17.87 8.893 22.527 19.486l58.06 132.072c1.647 3.747 5.313 5.978 9.16 5.978 1.344 0 2.71-.272 4.019-.848 5.056-2.223 7.353-8.123 5.13-13.179l-32.201-73.249 13.76-6.049c8.636-3.795 15.493-4.438 20.379-1.909 3.458 1.79 6.373 5.338 8.663 10.546l34.24 77.888c1.647 3.747 5.313 5.978 9.16 5.978 1.344 0 2.71-.272 4.019-.848 5.056-2.223 7.353-8.123 5.13-13.179l-30.194-68.685 18.32-7.937c.039-.017 .077-.033 .115-.051 5.625-2.521 11.904-2.685 17.681-.46 5.809 2.237 10.385 6.602 12.886 12.292l40.687 92.565c1.647 3.747 5.313 5.978 9.16 5.978 1.344 0 2.71-.272 4.019-.848 5.056-2.222 7.353-8.123 5.13-13.179l-19.779-44.992 5.722-2.488c15.467-6.727 33.2-.713 41.244 13.994 .783 1.431 1.514 2.916 2.173 4.416l15.039 34.208C460.762,299.638,468.554,343.473,465.853,386.728z"/><path d="M426.561,384.075l-9.865 4.327c-5.058 2.218-7.359 8.116-5.141 13.174 1.645 3.751 5.313 5.986 9.163 5.986 1.341 0 2.705-.271 4.011-.845l9.865-4.327c5.058-2.218 7.359-8.116 5.141-13.174C437.518,384.158,431.62,381.856,426.561,384.075z"/><path d="M386.77,401.751l-105.353 46.208c-5.058 2.218-7.359 8.116-5.141 13.174 1.645 3.751 5.313 5.986 9.163 5.986 1.341 0 2.705-.271 4.011-.844l105.353-46.209c5.058-2.218 7.359-8.116 5.141-13.174C397.727,401.835,391.83,399.533,386.77,401.751z"/><path d="M127.017,45.197c.976 4.727 5.139 7.98 9.783 7.98 .67 0 1.351-.068 2.032-.208 5.409-1.117 8.888-6.407 7.771-11.816l-6.85-33.174c-1.116-5.408-6.408-8.885-11.815-7.771-5.409 1.116-8.888 6.406-7.771 11.815L127.017,45.197z"/><path d="M41.035,46.913c2.909-4.696 1.459-10.859-3.236-13.767l-6.907-4.277c-4.696-2.909-10.859-1.46-13.767 3.236-2.909 4.696-1.459 10.859 3.236 13.767l6.907 4.277c1.64 1.016 3.459 1.5 5.256 1.5C35.871,51.649,39.143,49.968,41.035,46.913z"/><path d="M60.454,72.245l21.332 14.031c1.694 1.114 3.6 1.646 5.486 1.646 3.253 0 6.443-1.585 8.365-4.506 3.035-4.614 1.754-10.815-2.86-13.85L71.444,55.535c-4.615-3.035-10.815-1.754-13.85 2.86C54.559,63.009,55.84,69.21,60.454,72.245z"/><path d="M86.622,135.491c-1.117-5.408-6.405-8.886-11.816-7.771l-33.174 6.85c-5.409 1.116-8.888 6.406-7.771 11.815 .976 4.727 5.139 7.98 9.783 7.98 .67 0 1.351-.068 2.033-.208l33.174-6.85C84.26,146.19,87.739,140.9,86.622,135.491z"/><path d="M111.775,186.982c-4.615-3.036-10.816-1.754-13.85 2.86l-18.614 28.301c-3.035 4.614-1.754 10.815 2.86 13.85 1.694 1.114 3.6 1.646 5.486 1.646 3.253 0 6.443-1.585 8.364-4.506l18.614-28.301C117.67,196.218,116.389,190.017,111.775,186.982z"/><path d="M221.355,105.18c.976 4.726 5.139 7.979 9.783 7.979 .67 0 1.35-.068 2.033-.208l22.116-4.567c5.409-1.117 8.888-6.407 7.771-11.816-1.117-5.409-6.406-8.888-11.816-7.771l-22.116 4.567C223.717,94.481,220.238,99.771,221.355,105.18z"/><path d="M293.34,100.315c.67 0 1.351-.068 2.033-.208l6.912-1.427c5.409-1.117 8.888-6.407 7.771-11.816s-6.404-8.887-11.816-7.771l-6.912 1.427c-5.409 1.117-8.888 6.407-7.771 11.816C284.533,97.062,288.696,100.315,293.34,100.315z"/><path d="M190.907,61.982c1.694 1.114 3.6 1.646 5.486 1.646 3.253 0 6.444-1.585 8.364-4.506l18.614-28.301c3.035-4.614 1.754-10.815-2.86-13.85-4.615-3.036-10.816-1.754-13.85 2.86l-18.614 28.301C185.012,52.746,186.293,58.947,190.907,61.982z"/></g></svg>Кликабельно</div>
 
   <div class="sec">
     <div class="sec-title">Главные блюда</div>
@@ -268,6 +245,7 @@ body{background:#fff;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#161
   });
 })();
 </script>
+<script src="../common/theme-toggle.js"></script>
 
 </body>
 </html>
