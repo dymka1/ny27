@@ -91,9 +91,10 @@ body{background:var(--bg);font-family:'IBM Plex Sans',system-ui,sans-serif;color
 .dish .c{color:#8f8f8f;font-size:13px;white-space:nowrap;text-align:right;padding-top:2.5px}
 
 /* --- сетка кнопок 2x2 --- */
-.btn-grid{display:block;width:100%;margin:26px 0;border-collapse:collapse}
-.btn-grid .btn-cell{width:100%;padding:8px;display:block}
-.tk-btn{width:100%;font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:15px;font-weight:700;color:#fff;background:var(--acc);border:1.5px solid var(--acc);border-radius:8px;padding:14px 16px;cursor:pointer;line-height:1}
+.btn-stack{display:flex;flex-direction:column;width:100%;gap:8px;margin-top:24px}
+.btn-stack a{text-decoration:none;color:inherit}
+
+.tk-btn{width:100%;font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:15px;font-weight:700;color:#fff;background:var(--acc);border:1.5px solid var(--acc);border-radius:8px;padding:14px 16px;cursor:pointer;line-height:1;text-decoration:none}
 .tk-btn:hover{background:#1d4ed8;border-color:#1d4ed8}
 
 /* --- удобства (как у РЖД): SVG-иконка / ✓-✗ / подпись --- */
@@ -159,9 +160,10 @@ body.light{background:var(--bg);color:var(--txt)}
 .stat .val{font-size:12px;font-weight:800;line-height:1;color:var(--txt)}
 
 /* сетка кнопок */
-.btn-grid{display:block;width:100%;margin:26px 0;border-collapse:collapse}
-.btn-grid .btn-cell{width:100%;padding:8px;display:block}
-.tk-btn{width:100%;font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:15px;font-weight:700;color:#fff;background:var(--acc);border:1.5px solid var(--acc);border-radius:8px;padding:14px 16px;cursor:pointer;line-height:1}
+.btn-stack{display:flex;flex-direction:column;width:100%;gap:8px;margin-top:24px}
+.btn-stack a{text-decoration:none;color:inherit}
+
+.tk-btn{width:100%;font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:15px;font-weight:700;color:#fff;background:var(--acc);border:1.5px solid var(--acc);border-radius:8px;padding:14px 16px;cursor:pointer;line-height:1;text-decoration:none}
 .tk-btn:hover{background:#1d4ed8;border-color:#1d4ed8}
 
 /* удобства */
@@ -292,16 +294,12 @@ body:not(.light) .logo svg path{fill:#2563eb!important}
 
 
 <!-- сетка кнопок -->
-<table class="btn-grid">
-  <tr>
-    <td class="btn-cell"><a href="https://dymka1.github.io/ny27/menu/" target="_blank"><button class="tk-btn">Меню</button></a></td>
-    <td class="btn-cell"><a href="https://dymka1.github.io/ny27/calc/" target="_blank"><button class="tk-btn">Калькулятор</button></a></td>
-  </tr>
-  <tr>
-    <td class="btn-cell"><a href="https://dymka1.github.io/ny27/bumag/" target="_blank"><button class="tk-btn">Бумажки</button></a></td>
-    <td class="btn-cell"><button class="tk-btn">Кнопка 4</button></td>
-  </tr>
-</table>
+<div class="btn-stack">
+  <a href="https://dymka1.github.io/ny27/menu/" target="_blank"><button class="tk-btn">Меню</button></a>
+  <a href="https://dymka1.github.io/ny27/calc/" target="_blank"><button class="tk-btn">Калькулятор</button></a>
+  <a href="https://dymka1.github.io/ny27/bumag/" target="_blank"><button class="tk-btn">Бумажки</button></a>
+  <button class="tk-btn">Кнопка 4</button>
+</div>
 
 <!-- удобства: каждый пункт из строки «В вагоне», монохромные SVG -->
   <div class="amenities" style="display:none">
