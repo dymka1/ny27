@@ -21,9 +21,9 @@ body{background:var(--bg);color:var(--txt);font-family:'IBM Plex Sans',system-ui
 .etkt{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
 h1{font-family:'RussianRail G Pro','IBM Plex Sans',sans-serif;font-size:36px;font-weight:700;letter-spacing:.02em;margin-top:6px}
 .head .route{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:-2px;color:var(--muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.14em}
-.head .route .rt{flex:0 1 auto;min-width:0;text-transform:none;letter-spacing:normal;font-size:14px;line-height:1.35;color:#9a9a9a;text-wrap:balance;hyphens:none}
+.head .route .rt{text-transform:none;letter-spacing:normal;font-weight:600;font-size:clamp(12px,3.7vw,14px);white-space:nowrap;color:#9a9a9a}
 body:not(.light) .head .route .rt{color:#6b7a90}
-.route .ln{flex:0 0 26px;border-top:1.5px solid var(--dot-line)}
+.route .ln{flex:0 1 auto;width:clamp(8px,3vw,26px);border-top:1.5px solid var(--dot-line)}
 .route .dot{width:5px;height:5px;border-radius:50%;background:var(--marker)}
 
 /* --- поле результата --- */
