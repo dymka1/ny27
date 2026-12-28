@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>БУМАЖКИ</title>
+<script>(function(){var t=localStorage.getItem('nyg-theme');if(!t){localStorage.setItem('nyg-theme','light')}})();</script>
+<link rel="stylesheet" href="../common/theme-toggle.css">
+<script src="../common/theme-toggle.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+@font-face{font-family:'RussianRail G Pro';src:url('../common/russianrail-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'RussianRail G Pro';src:url('../common/russianrail-bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:block}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.25}
+
+.wrap{max-width:430px;margin:0 auto;padding:34px 22px calc(30px + env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column}
+
+/* --- шапка --- */
+.head{text-align:center;margin-bottom:8px}
+.etkt{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+h1{font-family:'RussianRail G Pro','IBM Plex Sans',sans-serif;font-size:34px;font-weight:700;letter-spacing:.02em;margin-top:6px}
+.head .route{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:-2px;color:var(--muted);font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.14em}
+.head .route .rt{text-transform:none;letter-spacing:normal;font-size:12px;color:#9a9a9a}
+body:not(.light) .head .route .rt{color:#6b7a90}
+.route .ln{flex:0 0 26px;border-top:1.5px solid var(--dot-line)}
+.route .dot{width:5px;height:5px;border-radius:50%;background:var(--marker)}
+
+/* --- поле результата --- */
+.ticket{border:1.5px solid var(--accent);border-radius:8px;padding:16px 18px;margin-top:24px;position:relative;background:var(--card);min-height:132px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.ticket .cap{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);text-align:center}
+.ticket:not(.drawn) .cap{display:flex;align-items:center;justify-content:center;min-height:96px}
+.ticket:not(.drawn) .hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;display:block;width:max-content;max-width:none;white-space:normal;font-size:13px;margin:0;color:var(--mut);text-transform:none;letter-spacing:normal;line-height:1.4}
+.ticket #hero{display:block;margin-top:9px;padding-bottom:13px;border-bottom:1.5px dashed var(--dot-line);font-family:'RussianRail G Pro','IBM Plex Sans',sans-serif;font-size:27px;font-weight:800;line-height:1.1;letter-spacing:normal;text-transform:none;color:var(--txt);overflow-wrap:anywhere}
+.ticket #uni{display:block;margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.04em;text-transform:none;color:var(--muted)}
+
+
+.ticket.drawn .hint{display:none}
+@keyframes pop{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+.ticket.drawn #hero{animation:pop .35s ease both}
+
+/* --- кнопка ЖМАТЬ --- */
+.btn-zone{display:flex;justify-content:center;margin-top:26px}
+button.zhmat{font-family:'RussianRail G Pro','IBM Plex Sans',sans-serif;font-size:19px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:18px 46px;cursor:pointer;box-shadow:0 8px 24px rgba(34,34,34,.12);transition:transform .15s ease,box-shadow .15s ease}
+button.zhmat:hover{transform:translateY(-1px)}
+button.zhmat:active{transform:scale(.96)}
+
+/* --- тёмная тема: vars задаются на body.dark, светлая по умолчанию через .light из theme-toggle.css --- */
+body{--accent:#e22} /* светлая: красный акцент по умолчанию */
+body:not(.light){--bg:#0f172a;--card:#1e293b;--line:#334155;--txt:#e2e8f0;--mut:#94a3b8;--accent:#2563eb} /* тёмная: синий акцент из palette.md */
+/* стрелки карусели: белый круг, красная обводка и красная иконка */
+body.light .arw{background:transparent!important;border:1.5px solid var(--accent)!important;color:var(--accent);box-shadow:0 6px 18px rgba(34,34,34,.12)}
+body.light .arw svg{stroke:var(--accent)}
+/* --- карусель тем --- */
+.car-zone{position:relative;--pad:50px;margin-top:26px}
+.arw{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:43px;height:43px;border-radius:50%;border:1.5px solid var(--accent);background:transparent;color:var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(34,34,34,.12);transition:transform .15s ease,border-color .15s}
+.arw:hover{border-color:var(--accent)}
+.arw:active{transform:translateY(-50%) scale(.93)}
+.arw.prev{left:calc(var(--pad)*-1 + 6px)}
+.arw.next{right:calc(var(--pad)*-1 + 6px)}
+.arw svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px var(--pad) 14px;cursor:grab;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.track.grabbing{cursor:grabbing;scroll-snap-type:none}
+.track::-webkit-scrollbar{display:none}
+
+.tcard{flex:0 0 auto;width:calc(100vw - var(--pad)*2 - 52px);scroll-snap-align:center;border:1.5px solid var(--line);border-radius:20px;padding:22px;background:var(--card);display:flex;flex-direction:column;align-items:center;text-align:center;user-select:none}
+.tcard h3 .emo{font-size:24px;vertical-align:-2px;margin-right:6px}
+
+.tcard h3{font-family:'RussianRail G Pro','IBM Plex Sans',sans-serif;font-size:24px;font-weight:700;margin-top:14px;letter-spacing:.02em;text-align:center}
+.tcard .desc{margin-top:12px;padding-bottom:18px;border-bottom:1.5px dashed var(--dot-line);color:var(--mut);font-size:14px;line-height:1.35}
+body:not(.light) .tcard .desc{border-color:#334155}
+.tcard .foot{display:flex;align-items:center;justify-content:center;margin-top:auto;padding-top:16px}
+
+.addbtn{font-family:'RussianRail G Pro','IBM Plex Sans',sans-serif;font-size:14px;font-weight:700;color:#fff;background:var(--accent);border:none;border-radius:999px;padding:10px 20px;cursor:pointer;box-shadow:0 6px 18px rgba(34,34,34,.28);transition:transform .15s}
+.addbtn:hover{transform:translateY(-1px)}
+.addbtn:active{transform:scale(.95)}
+
+/* dots */
+.dots-zone{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px}
+.counter{font-family:'RussianRail G Pro','IBM Plex Sans',sans-serif;font-size:13px;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--txt)}
+.dots{display:flex;gap:8px}
+.dotc{width:9px;height:9px;border-radius:50%;background:var(--marker);opacity:.45;border:none;padding:0;cursor:pointer;transition:transform .2s,opacity .2s}
+body.light .dotc{background:#b5b5b5}
+body:not(.light) .dotc{background:var(--mut)}
+.dotc.on{opacity:1;transform:scale(1.35)}
+
+/* узкий экран: стрелки ужимаются и прижимаются к карточкам */
+@media (max-width:420px){
+  .car-zone{--pad:26px}
+  .arw{width:38px;height:38px}
+  .tcard{width:calc(100vw - var(--pad)*2 - 52px)}
+}
+</style>
+</head>
+<body>
+<button class="themeBtn" id="themeBtn" aria-label="Переключить тему"></button>
+<div class="wrap">
+
+  <div class="head">
+    <div class="etkt">Новогодние игры</div>
+    <h1>БУМАЖКИ</h1>
+    <div class="route"><span class="ln"></span><span class="rt">Угадай, кого тебе загадали быстрее других</span><span class="dot"></span><span class="ln"></span></div>
+  </div>
+
+  <div class="ticket" id="ticket">
+    <div class="cap"><span class="hint" id="hint">Для загадывания другому игроку<br>выбери категорию и нажми «ROLL»</span> <span id="hero"></span><span id="uni"></span></div>
+  </div>
+
+
+
+
+  <div class="car-zone">
+    <button class="arw prev" id="prev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="arw next" id="next" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="track" id="track"></div>
+  </div>
+
+  <div class="dots-zone">
+    <span class="counter" id="counter">1 из 4</span>
+    <div class="dots" id="dots"></div>
+  </div>
+</div>
+
+<script src="db/characters.js"></script>
+<script src="db/actors.js"></script>
+<script src="db/musicians.js"></script>
+<script src="db/personalities.js"></script>
+
+<script>
+/* --- базы слов (отдельные файлы рядом с index.html) --- */
+const THEMES=[
+{emo:'',tag:'Персонажи кино',title:'Персонажи кино',desc:'Герои фильмов, мультфильмов и сериалов — вымышленные персонажи кино, телевидения и аниме.',db:DB_CHARACTERS},
+{emo:'',tag:'Актёры',title:'Актёры',desc:'Звёзды большого экрана — актёры фильмов, сериалов и театральные исполнители главных ролей.',db:DB_ACTORS},
+{emo:'',tag:'Музыканты',title:'Музыканты',desc:'Исполнители поп, хип-хоп и джаза, рэперы, рок-музыканты и группы разных поколений.',db:DB_MUSICIANS},
+{emo:'',tag:'Личности',title:'Известные личности',desc:'Реальные люди истории — учёные, художники, правители, изобретатели и путешественники.',db:DB_PERSONALITIES},
+];
+/* --- рамка результата --- */
+const hero=document.getElementById('hero'),uni=document.getElementById('uni'),ticket=document.getElementById('ticket');
+/* у каждой темы свой перемешанный список индексов; исчерпался — перемешиваем заново */
+const pools=THEMES.map(()=>[]);
+function refill(idx){
+  const db=THEMES[idx].db, p=pools[idx];
+  for(let k=db.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[p[j],p[k]]=[p[k],p[j]]}
+}
+function draw(i){
+  const idx=(i!==undefined?i:cur);
+  if(!pools[idx].length){ for(let k=0;k<THEMES[idx].db.length;k++) pools[idx].push(k); refill(idx) }
+  const [name,univ]=THEMES[idx].db[pools[idx].pop()];
+  hero.textContent=name;uni.textContent='('+univ+')';
+  ticket.classList.remove('drawn');void ticket.offsetWidth;ticket.classList.add('drawn');
+}
+
+const track=document.getElementById('track'),dots=document.getElementById('dots'),counter=document.getElementById('counter');
+let cur=0; const N=THEMES.length; let anim=null, idleT=null;
+
+function cardHTML(t,i){return `<h3><span class="emo">${t.emo}</span> ${t.title}</h3>
+  <p class="desc">${t.desc}</p>
+  <div class="foot"><button class="zhmat addbtn" data-i="${i}">ROLL</button></div>`;}
+
+/* строим ленту: [шапка=клон последней] + N реальных + [хвост=клон первой] */
+function build(){
+  track.innerHTML=''; dots.innerHTML='';
+  const head=document.createElement('div');
+  head.className='tcard cl';
+  head.innerHTML=cardHTML(THEMES[N-1],N-1);
+  track.appendChild(head);
+  THEMES.forEach((t,i)=>{
+    const c=document.createElement('div');
+    c.className='tcard';
+    c.innerHTML=cardHTML(t,i);
+    track.appendChild(c);
+  });
+  const tail=document.createElement('div');
+  tail.className='tcard cl';
+  tail.innerHTML=cardHTML(THEMES[0],0);
+  track.appendChild(tail);
+  for(let i=0;i<N;i++){const d=document.createElement('button');d.className='dotc';d.setAttribute('aria-label','Карточка '+(i+1));d.addEventListener('click',()=>goTo(i));dots.appendChild(d)}
+}
+
+/* реальные карточки: DOM-индексы 1..N */
+function realCards(){const ch=[...track.children];return ch.slice(1,ch.length-1)}
+/* шаг между центрами карточек — измеряем по факту, не считаем */
+function stepW(){const c=realCards();return (c[1].offsetLeft-c[0].offsetLeft)||c[0].offsetWidth}
+
+function sync(){
+  const cards=realCards();
+  let best=0,bd=Infinity;
+  const tc=track.scrollLeft+track.clientWidth/2;
+  cards.forEach((c,i)=>{const cc=c.offsetLeft+c.offsetWidth/2,d=Math.abs(cc-tc);if(d<bd){bd=d;best=i}});
+  cur=best;
+  counter.textContent=(cur+1)+' из '+N;
+  dots.querySelectorAll('.dotc').forEach((d,i)=>d.classList.toggle('on',i===cur));
+}
+
+function centerOf(i){const c=realCards()[i];return c.offsetLeft+c.offsetWidth/2-track.clientWidth/2}
+function snapCenter(i,behavior='smooth'){track.scrollTo({left:centerOf(i),behavior})}
+
+document.getElementById('prev').addEventListener('click',()=>goTo((cur+N-1)%N));
+document.getElementById('next').addEventListener('click',()=>goTo((cur+1)%N));
+function goTo(i){snapCenter(i)}
+
+/* невидимый перепрыжок у краёв + синхронизация после свайпа */
+track.addEventListener('scroll',()=>{requestAnimationFrame(sync)});
+track.addEventListener('scrollend',onSettle);
+/* fallback для Safari: дебаунс вместо scrollend */
+function onSettle(){
+  clearTimeout(idleT);
+  idleT=setTimeout(()=>{
+    const cards=realCards();
+    if(track.scrollLeft < centerOf(0)-stepW()*1.2){snapCenter(N-1,'auto');sync()}
+    else if(track.scrollLeft > centerOf(N-1)+stepW()*1.2){snapCenter(0,'auto');sync()}
+  },160);
+}
+
+/* свайп мышью (drag) */
+let down=false,sx=0,sl=0;
+track.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){down=true;sx=e.clientX;sl=track.scrollLeft;track.classList.add('grabbing')}});
+window.addEventListener('pointermove',e=>{if(down)track.scrollLeft=sl-(e.clientX-sx)});
+window.addEventListener('pointerup',()=>{if(!down)return;down=false;track.classList.remove('grabbing');goTo(cur)});
+
+/* клик по «ЖМАТЬ» — тянем из базы этой карточки */
+track.addEventListener('click',e=>{const b=e.target.closest('.zhmat.addbtn');if(!b)return;draw(+b.dataset.i);});
+
+build(); sync(); snapCenter(0,'auto');
+</script>
+</body>
+</html>
