@@ -50,15 +50,9 @@ body{background:var(--bg);font-family:'IBM Plex Sans',system-ui,sans-serif;color
 .time-col{width:96px;flex-shrink:0;display:flex;flex-direction:column}
 /* линия начинается на уровне слова «МЫ»: margin-top = высота строки даты */
 /* верх линии по слову «МЫ» (низ строки даты), низ — по времени 00:00 */
-.route-line{align-self:stretch;margin-top:30px}
-.time-block .t{font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:22px;font-weight:800;line-height:1}
-.time-block .lab{font-size:12px;color:var(--mut);margin-top:4px;text-transform:none;line-height:1.3}
-.date-chip{display:inline-block;border:1px solid var(--line);border-radius:5px;font-size:9px;padding:1px 5px;margin-left:2px;vertical-align:middle;color:var(--mut);position:relative;top:-1px}
-
-/* вертикальная красная линия маршрута */
-.route-line{position:relative;width:5px;background:var(--acc);margin-left:6px;margin-right:6px;margin-bottom:29px}
+.journey .route-line{align-self:flex-start;top:26px;height:107px;position:relative;width:5px;background:var(--acc);margin-left:6px;margin-right:6px}
 .route-line::before,.route-line::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:13px;height:13px;border-radius:4px;background:var(--acc)}
-.route-line::before{top:-6.5px} .route-line::after{bottom:-6.5px}
+.route-line::before{top:0px} .route-line::after{bottom:-11px}
 
 .station-col{flex:1}
 .st-block{margin-bottom:34px;position:relative}
@@ -94,7 +88,11 @@ body{background:var(--bg);font-family:'IBM Plex Sans',system-ui,sans-serif;color
 .btn-stack{display:flex;flex-direction:column;width:100%;gap:8px;margin-top:24px}
 .btn-stack a{text-decoration:none;color:inherit}
 
-.tk-btn{width:100%;font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:15px;font-weight:700;color:#fff;background:var(--acc);border:1.5px solid var(--acc);border-radius:8px;padding:14px 16px;cursor:pointer;line-height:1;text-decoration:none}
+/* --- кнопки внизу (прозрачный фон + акцентный текст и border) --- */
+body:not(.light) .tk-btn{color:var(--txt);background:transparent;border:1.5px solid var(--acc)}
+body.light .tk-btn{color:var(--acc)!important;background:#fff!important;border:1.5px solid var(--acc)}
+.tk-btn{width:100%;font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:15px;font-weight:700;border-radius:8px;padding:14px 16px;cursor:pointer;line-height:1;text-decoration:none}
+.tk-btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
 .tk-btn:hover{background:#1d4ed8;border-color:#1d4ed8}
 
 /* --- удобства (как у РЖД): SVG-иконка / ✓-✗ / подпись --- */
@@ -163,7 +161,11 @@ body.light{background:var(--bg);color:var(--txt)}
 .btn-stack{display:flex;flex-direction:column;width:100%;gap:8px;margin-top:24px}
 .btn-stack a{text-decoration:none;color:inherit}
 
-.tk-btn{width:100%;font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:15px;font-weight:700;color:#fff;background:var(--acc);border:1.5px solid var(--acc);border-radius:8px;padding:14px 16px;cursor:pointer;line-height:1;text-decoration:none}
+/* --- кнопки внизу (прозрачный фон + акцентный текст и border) --- */
+body:not(.light) .tk-btn{color:var(--txt);background:transparent;border:1.5px solid var(--acc)}
+body.light .tk-btn{color:var(--acc)!important;background:#fff!important;border:1.5px solid var(--acc)}
+.tk-btn{width:100%;font-family:'RussianRail G Pro','IBM Plex Sans',system-ui,sans-serif;font-size:15px;font-weight:700;border-radius:8px;padding:14px 16px;cursor:pointer;line-height:1;text-decoration:none}
+.tk-btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
 .tk-btn:hover{background:#1d4ed8;border-color:#1d4ed8}
 
 /* удобства */
